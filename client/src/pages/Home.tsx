@@ -1,25 +1,713 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
-
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Best Practices, Design Guide and Common Pitfalls
+/* Swiss Modernism meets Financial Editorial
+ * Design: Asymmetric grid, monochromatic with emerald accents, oversized metrics
+ * Typography: IBM Plex Serif (display), Inter (body), IBM Plex Mono (data)
+ * Layout: Broken grid with 60/40 and 70/30 splits, editorial sophistication
  */
-export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
 
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Mail, Linkedin, Phone, MapPin, Download, ExternalLink } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
+    <div className="min-h-screen bg-background">
+      {/* Navigation */}
+      <Navigation />
+      
+      {/* Hero Section */}
+      <HeroSection />
+      
+      {/* Key Metrics */}
+      <MetricsSection />
+      
+      {/* About / Executive Summary */}
+      <AboutSection />
+      
+      {/* Core Competencies */}
+      <CompetenciesSection />
+      
+      {/* Professional Experience */}
+      <ExperienceSection />
+      
+      {/* Education & Certifications */}
+      <EducationSection />
+      
+      {/* Contact / CTA */}
+      <ContactSection />
+      
+      {/* Footer */}
+      <Footer />
     </div>
+  );
+}
+
+function Navigation() {
+  const [scrolled, setScrolled] = useState(false);
+  
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+  
+  return (
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      scrolled ? 'bg-background/95 backdrop-blur-sm border-b border-border' : 'bg-transparent'
+    }`}>
+      <div className="container mx-auto">
+        <div className="flex items-center justify-between h-20">
+          <div className="font-display text-xl font-bold text-charcoal">
+            Mikhail Pritsker
+          </div>
+          <div className="hidden md:flex items-center gap-8">
+            <a href="#about" className="text-sm text-slate hover:text-emerald transition-colors">About</a>
+            <a href="#experience" className="text-sm text-slate hover:text-emerald transition-colors">Experience</a>
+            <a href="#competencies" className="text-sm text-slate hover:text-emerald transition-colors">Expertise</a>
+            <a href="#contact" className="text-sm text-slate hover:text-emerald transition-colors">Contact</a>
+          </div>
+          <a href="#contact">
+            <Button variant="default" size="sm" className="bg-primary hover:bg-primary/90">
+              Get in Touch
+            </Button>
+          </a>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+function HeroSection() {
+  return (
+    <section className="relative min-h-screen flex items-center pt-20">
+      {/* Background image with overlay */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-gradient-to-br from-charcoal/95 via-charcoal/90 to-slate/85 z-10" />
+        <img 
+          src="/images/svN6mnAhoghJ.jpeg" 
+          alt="Luxury real estate architecture"
+          className="w-full h-full object-cover"
+        />
+      </div>
+      
+      {/* Abstract geometric overlay */}
+      <div className="absolute inset-0 z-20 opacity-30">
+        <img 
+          src="/images/hero-abstract.png" 
+          alt=""
+          className="w-full h-full object-cover mix-blend-overlay"
+        />
+      </div>
+      
+      {/* Content */}
+      <div className="container relative z-30">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left: Main content - 7 columns */}
+          <div className="lg:col-span-7 space-y-8 animate-fade-up">
+            <div className="space-y-4">
+              <div className="inline-block">
+                <div className="font-mono text-sm text-emerald-400 tracking-wider uppercase mb-2">
+                  Vice President - Asset Management
+                </div>
+                <div className="h-0.5 w-24 bg-emerald-400" />
+              </div>
+              
+              <h1 className="font-display text-6xl md:text-7xl lg:text-8xl font-bold text-white leading-[0.95]">
+                Mikhail<br />Pritsker
+              </h1>
+              
+              <p className="text-xl md:text-2xl text-gray-300 max-w-2xl leading-relaxed">
+                Real Estate Investment & Asset Management Executive with <span className="text-emerald-400 font-semibold">25+ years</span> and <span className="text-emerald-400 font-semibold">$1B+</span> in transactions across multifamily, mixed-use, and cross-border projects.
+              </p>
+            </div>
+            
+            <div className="flex flex-wrap gap-4">
+              <a href="#contact">
+                <Button size="lg" className="bg-emerald-600 hover:bg-emerald-700 text-white">
+                  Schedule Consultation
+                  <ExternalLink className="ml-2 h-4 w-4" />
+                </Button>
+              </a>
+              <a href="https://www.linkedin.com/in/mikhailpritsker" target="_blank" rel="noopener noreferrer">
+                <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10">
+                  View LinkedIn Profile
+                  <Linkedin className="ml-2 h-4 w-4" />
+                </Button>
+              </a>
+            </div>
+            
+            {/* Quick contact info */}
+            <div className="flex flex-wrap gap-6 pt-4 text-gray-300">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-emerald-400" />
+                <span className="text-sm">Parkland, Florida</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-emerald-400" />
+                <span className="text-sm">+1 786 828 9533</span>
+              </div>
+            </div>
+          </div>
+          
+          {/* Right: Key highlights - 5 columns */}
+          <div className="lg:col-span-5 space-y-6">
+            <Card className="bg-white/10 backdrop-blur-md border-white/20 p-6 space-y-4">
+              <h3 className="font-display text-lg text-white">Key Qualifications</h3>
+              <div className="space-y-3 text-gray-200">
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2" />
+                  <p className="text-sm">MBA from University of Chicago Booth School of Business</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2" />
+                  <p className="text-sm">CCIM Certified Commercial Investment Member</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2" />
+                  <p className="text-sm">Proven track record scaling funds and optimizing NOI</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2" />
+                  <p className="text-sm">Hands-on with AI & automation for underwriting and reporting</p>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </div>
+      
+      {/* Scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 animate-bounce">
+        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-2">
+          <div className="w-1 h-3 bg-emerald-400 rounded-full" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MetricsSection() {
+  return (
+    <section className="py-20 bg-white relative overflow-hidden">
+      {/* Subtle grid pattern background */}
+      <div className="absolute inset-0 opacity-30">
+        <img src="/images/portfolio-pattern.png" alt="" className="w-full h-full object-cover" />
+      </div>
+      
+      <div className="container relative z-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+          <MetricCard number="25+" label="Years Experience" />
+          <MetricCard number="$1B+" label="Total Transactions" />
+          <MetricCard number="$250M+" label="Portfolio Managed" />
+          <MetricCard number="30%+" label="LP Retention Increase" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MetricCard({ number, label }: { number: string; label: string }) {
+  const [isVisible, setIsVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.3 }
+    );
+    
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+    
+    return () => observer.disconnect();
+  }, []);
+  
+  return (
+    <div ref={ref} className={`text-center transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+      <div className="font-display text-5xl md:text-6xl font-bold text-emerald mb-3">
+        {number}
+      </div>
+      <div className="font-mono text-sm text-slate uppercase tracking-wider">
+        {label}
+      </div>
+      <div className="mt-3 mx-auto w-12 h-0.5 bg-emerald" />
+    </div>
+  );
+}
+
+function AboutSection() {
+  return (
+    <section id="about" className="py-24 bg-cloud">
+      <div className="container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left: Image - 5 columns */}
+          <div className="lg:col-span-5">
+            <div className="relative">
+              <div className="aspect-[4/5] relative overflow-hidden rounded-sm">
+                <img 
+                  src="/images/EmGwkEvEdr8I.jpg" 
+                  alt="Professional office environment"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              {/* Decorative emerald accent */}
+              <div className="absolute -bottom-6 -right-6 w-32 h-32 border-4 border-emerald rounded-sm -z-10" />
+            </div>
+          </div>
+          
+          {/* Right: Content - 7 columns */}
+          <div className="lg:col-span-7 space-y-6">
+            <div>
+              <div className="font-mono text-sm text-emerald uppercase tracking-wider mb-3">
+                Executive Profile
+              </div>
+              <h2 className="font-display text-4xl md:text-5xl font-bold text-charcoal mb-6">
+                Delivering Investor Confidence Through Disciplined Financial Oversight
+              </h2>
+            </div>
+            
+            <div className="space-y-4 text-slate leading-relaxed">
+              <p className="text-lg">
+                As a seasoned Real Estate Investment and Asset Management Executive, I bring over two decades of expertise in scaling funds, optimizing net operating income, and delivering measurable results for investors across multifamily, mixed-use, and international real estate projects.
+              </p>
+              
+              <p>
+                My approach combines traditional asset management discipline with cutting-edge technology. I have pioneered the use of AI-driven underwriting and automated reporting systems that improve accuracy, enhance transparency, and provide robust downside protection for stakeholders.
+              </p>
+              
+              <p>
+                With an MBA from the University of Chicago Booth School of Business and CCIM certification, I have successfully managed portfolios exceeding $250 million, directed capital planning initiatives, and built governance frameworks that have increased limited partner satisfaction and retention by over 30%.
+              </p>
+            </div>
+            
+            <div className="pt-6">
+              <h3 className="font-display text-xl font-bold text-charcoal mb-4">
+                Key Achievements
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <AchievementItem text="Managed $250M+ multifamily & mixed-use portfolio" />
+                <AchievementItem text="Built variance & forecasting dashboards" />
+                <AchievementItem text="Increased LP retention by 30%+" />
+                <AchievementItem text="Supported $200M+ in capital commitments" />
+                <AchievementItem text="AI-driven underwriting & stress-testing" />
+                <AchievementItem text="On-time, on-budget CapEx delivery" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AchievementItem({ text }: { text: string }) {
+  return (
+    <div className="flex items-start gap-3">
+      <div className="w-1.5 h-1.5 rounded-full bg-emerald mt-2 flex-shrink-0" />
+      <p className="text-sm text-slate">{text}</p>
+    </div>
+  );
+}
+
+function CompetenciesSection() {
+  return (
+    <section id="competencies" className="py-24 bg-white relative">
+      <div className="container">
+        <div className="max-w-3xl mb-16">
+          <div className="font-mono text-sm text-emerald uppercase tracking-wider mb-3">
+            Core Competencies
+          </div>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-charcoal">
+            Strategic Leadership Across the Investment Lifecycle
+          </h2>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <CompetencyCard
+            title="Asset & Portfolio Leadership"
+            items={[
+              "Asset & Portfolio Management",
+              "NOI Optimization & Variance Analysis",
+              "Lease Compliance & Stabilization",
+              "Market Analysis & Strategy"
+            ]}
+          />
+          <CompetencyCard
+            title="Investment & Risk"
+            items={[
+              "Underwriting & AI-based Stress Testing",
+              "Risk Management & Governance",
+              "Private Equity / REIT Structures",
+              "CapEx Oversight"
+            ]}
+          />
+          <CompetencyCard
+            title="Capital & Investors"
+            items={[
+              "Investor Relations & Reporting",
+              "Capital Planning & Deployment",
+              "Governance / IC-facing",
+              "LP Communications"
+            ]}
+          />
+        </div>
+        
+        {/* Technology & Tools */}
+        <div className="mt-16 pt-16 border-t border-border">
+          <h3 className="font-display text-2xl font-bold text-charcoal mb-8">
+            Technology & Analytics Expertise
+          </h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <TechBadge name="Yardi" />
+            <TechBadge name="RealPage" />
+            <TechBadge name="CoStar" />
+            <TechBadge name="Argus" />
+            <TechBadge name="Advanced Excel" />
+            <TechBadge name="Financial Modeling" />
+            <TechBadge name="BI Dashboards" />
+            <TechBadge name="AI Underwriting" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CompetencyCard({ title, items }: { title: string; items: string[] }) {
+  return (
+    <Card className="p-6 border-border hover:border-emerald transition-all duration-300 hover:shadow-lg">
+      <h3 className="font-display text-xl font-bold text-charcoal mb-4">
+        {title}
+      </h3>
+      <ul className="space-y-3">
+        {items.map((item, index) => (
+          <li key={index} className="flex items-start gap-2">
+            <div className="w-1 h-1 rounded-full bg-emerald mt-2 flex-shrink-0" />
+            <span className="text-sm text-slate">{item}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+function TechBadge({ name }: { name: string }) {
+  return (
+    <div className="px-4 py-2 bg-cloud border border-border rounded-sm text-center">
+      <span className="font-mono text-xs text-slate">{name}</span>
+    </div>
+  );
+}
+
+function ExperienceSection() {
+  return (
+    <section id="experience" className="py-24 bg-cloud">
+      <div className="container">
+        <div className="max-w-3xl mb-16">
+          <div className="font-mono text-sm text-emerald uppercase tracking-wider mb-3">
+            Professional Experience
+          </div>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-charcoal">
+            Proven Track Record of Value Creation
+          </h2>
+        </div>
+        
+        <div className="space-y-12">
+          <ExperienceCard
+            company="Tempo Family of Funds & Syndications"
+            role="Director, Asset Management"
+            period="2023 - July 2025"
+            location="Florida, USA"
+            description="Oversaw $250M+ multifamily and mixed-use portfolio in lease-up and stabilization phases, driving NOI growth, occupancy, and marketing alignment with investment objectives."
+            achievements={[
+              "Delivered quarterly/ad hoc investor reports and validated monthly cash flow distributions to LPs, improving transparency and boosting retention by 30%+",
+              "Built and managed variance, forecasting, and cash-flow dashboards, reducing financial surprises and improving planning accuracy",
+              "Designed and controlled CapEx programs across multiple assets; completed on time and on budget while increasing long-term asset value",
+              "Leveraged Yardi, CoStar, and BI tools to deliver investor dashboards and variance analysis, reducing manual reporting requests by 50%",
+              "Partnered with executive leadership to shape capital allocation strategy, aligning portfolio decisions with long-term fund objectives"
+            ]}
+            image="/images/8dIQHTOPbFhi.jpg"
+          />
+          
+          <ExperienceCard
+            company="Wainbridge Capital"
+            role="Director of Development"
+            period="2021 - 2023"
+            location="Miami, FL"
+            description="Directed master planning, negotiations, and partnerships for a $1B+ Caribbean private-island development with branded residences and sustainable infrastructure."
+            achievements={[
+              "Led financial modeling, market analysis, and risk assessment, ensuring investment viability and alignment with strategic goals",
+              "Advanced Miami/WPB mixed-use pipeline (1,250+ units) through concept design, zoning approvals, and feasibility studies",
+              "Produced executive-level investor presentations and due diligence frameworks, strengthening capital partner confidence"
+            ]}
+            image="/images/CnstVNSDAZ7l.jpeg"
+          />
+          
+          <ExperienceCard
+            company="City Asset Management LLC"
+            role="Director of Asset Management"
+            period="2011 - 2018"
+            location="International"
+            description="Directed asset management of 15,000+ hectares of land portfolio, overseeing acquisitions, rezoning, entitlements, utilities, and monetization strategies."
+            achievements={[
+              "Established financial controls, variance reporting, and capital planning processes across a multi-phase, multi-billion-dollar portfolio",
+              "Implemented risk protocols and governance frameworks that ensured compliance with financial and governmental regulations",
+              "Managed investor relations, reporting, and presentations to stakeholders, enhancing transparency and credibility",
+              "Led cross-functional teams of consultants and junior analysts, mentoring staff and streamlining entitlement processes"
+            ]}
+            image="/images/kbH4d5viRfHv.jpg"
+          />
+          
+          <ExperienceCard
+            company="Cushman & Wakefield"
+            role="Director of Business Development"
+            period="2006 - 2009"
+            location="Chicago, IL"
+            description="Executed $100M+ in real estate transactions across land, commercial, and mixed-use assets for clients in energy, banking, and FMCG."
+            achievements={[
+              "Expanded a land portfolio from 15,000 → 30,000 hectares, driving value through zoning, entitlements, and land-use optimization",
+              "Secured and managed high-profile global clients, including Microsoft, Beeline, and major financial institutions"
+            ]}
+            image="/images/vKFroWk9a7wy.jpg"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ExperienceCard({ 
+  company, 
+  role, 
+  period, 
+  location, 
+  description, 
+  achievements,
+  image 
+}: { 
+  company: string; 
+  role: string; 
+  period: string; 
+  location: string; 
+  description: string; 
+  achievements: string[];
+  image: string;
+}) {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Left: Image - 4 columns */}
+      <div className="lg:col-span-4">
+        <div className="aspect-[4/3] relative overflow-hidden rounded-sm">
+          <img 
+            src={image} 
+            alt={company}
+            className="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+      
+      {/* Right: Content - 8 columns */}
+      <div className="lg:col-span-8 space-y-4">
+        <div>
+          <h3 className="font-display text-2xl font-bold text-charcoal mb-1">
+            {role}
+          </h3>
+          <div className="flex flex-wrap items-center gap-3 text-slate">
+            <span className="font-semibold">{company}</span>
+            <span className="text-emerald">•</span>
+            <span className="font-mono text-sm">{period}</span>
+            <span className="text-emerald">•</span>
+            <span className="text-sm">{location}</span>
+          </div>
+        </div>
+        
+        <p className="text-slate leading-relaxed">
+          {description}
+        </p>
+        
+        <div className="space-y-2">
+          {achievements.map((achievement, index) => (
+            <div key={index} className="flex items-start gap-3">
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald mt-2 flex-shrink-0" />
+              <p className="text-sm text-slate">{achievement}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EducationSection() {
+  return (
+    <section id="education" className="py-24 bg-white">
+      <div className="container">
+        <div className="max-w-3xl mb-16">
+          <div className="font-mono text-sm text-emerald uppercase tracking-wider mb-3">
+            Education & Certifications
+          </div>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-charcoal">
+            Academic Excellence & Professional Credentials
+          </h2>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <EducationCard
+            degree="MBA"
+            institution="University of Chicago Booth School of Business"
+            year="2020"
+            description="Graduated from one of the world's top business schools, specializing in real estate finance and investment management."
+          />
+          <EducationCard
+            degree="CCIM"
+            institution="Certified Commercial Investment Member"
+            year="Certified"
+            description="Recognized specialist designation in commercial and investment real estate, demonstrating expertise in financial and market analysis."
+          />
+          <EducationCard
+            degree="B.A. Marketing"
+            institution="Moscow State Technical University"
+            year=""
+            description="Foundation in business strategy, market analysis, and commercial operations."
+          />
+          <EducationCard
+            degree="Languages"
+            institution="Multilingual Professional"
+            year=""
+            description="English (fluent), Russian (native), Spanish (elementary) - enabling cross-border deal execution and international stakeholder management."
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function EducationCard({ degree, institution, year, description }: { degree: string; institution: string; year: string; description: string }) {
+  return (
+    <Card className="p-6 border-border hover:border-emerald transition-all duration-300">
+      <div className="flex items-start justify-between mb-3">
+        <h3 className="font-display text-xl font-bold text-charcoal">
+          {degree}
+        </h3>
+        {year && (
+          <span className="font-mono text-xs text-emerald bg-emerald/10 px-3 py-1 rounded-sm">
+            {year}
+          </span>
+        )}
+      </div>
+      <p className="text-slate font-semibold mb-3">
+        {institution}
+      </p>
+      <p className="text-sm text-slate leading-relaxed">
+        {description}
+      </p>
+    </Card>
+  );
+}
+
+function ContactSection() {
+  return (
+    <section id="contact" className="py-24 bg-charcoal text-white relative overflow-hidden">
+      {/* Background pattern */}
+      <div className="absolute inset-0 opacity-10">
+        <img src="/images/achievement-bg.png" alt="" className="w-full h-full object-cover" />
+      </div>
+      
+      <div className="container relative z-10">
+        <div className="max-w-4xl mx-auto text-center space-y-8">
+          <div>
+            <div className="font-mono text-sm text-emerald-400 uppercase tracking-wider mb-3">
+              Let's Connect
+            </div>
+            <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
+              Ready to Discuss Your Next Investment Opportunity?
+            </h2>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              I'm available for VP-level positions in asset management, portfolio strategy, and real estate investment leadership.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
+            <ContactCard
+              icon={<Phone className="h-6 w-6" />}
+              label="Phone"
+              value="+1 786 828 9533"
+              href="tel:+17868289533"
+            />
+            <ContactCard
+              icon={<Mail className="h-6 w-6" />}
+              label="Email"
+              value="mdpritsker@gmail.com"
+              href="mailto:mdpritsker@gmail.com"
+            />
+            <ContactCard
+              icon={<Linkedin className="h-6 w-6" />}
+              label="LinkedIn"
+              value="mikhailpritsker"
+              href="https://www.linkedin.com/in/mikhailpritsker"
+            />
+          </div>
+          
+          <div className="pt-8">
+            <a href="mailto:mdpritsker@gmail.com">
+              <Button size="lg" className="bg-emerald-600 hover:bg-emerald-700 text-white">
+                Schedule a Consultation
+                <Mail className="ml-2 h-5 w-5" />
+              </Button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactCard({ icon, label, value, href }: { icon: React.ReactNode; label: string; value: string; href: string }) {
+  return (
+    <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+      <Card className="p-6 bg-white/5 border-white/10 hover:bg-white/10 hover:border-emerald-400 transition-all duration-300 text-center">
+        <div className="flex justify-center mb-3 text-emerald-400">
+          {icon}
+        </div>
+        <div className="font-mono text-xs text-gray-400 uppercase tracking-wider mb-1">
+          {label}
+        </div>
+        <div className="text-white font-medium">
+          {value}
+        </div>
+      </Card>
+    </a>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="py-12 bg-charcoal border-t border-white/10">
+      <div className="container">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="text-gray-400 text-sm">
+            © {new Date().getFullYear()} Mikhail Pritsker. All rights reserved.
+          </div>
+          <div className="flex items-center gap-6">
+            <a href="https://www.linkedin.com/in/mikhailpritsker" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-emerald-400 transition-colors">
+              <Linkedin className="h-5 w-5" />
+            </a>
+            <a href="mailto:mdpritsker@gmail.com" className="text-gray-400 hover:text-emerald-400 transition-colors">
+              <Mail className="h-5 w-5" />
+            </a>
+            <a href="tel:+17868289533" className="text-gray-400 hover:text-emerald-400 transition-colors">
+              <Phone className="h-5 w-5" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }
