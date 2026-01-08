@@ -33,6 +33,9 @@ export default function Home() {
       {/* Education & Certifications */}
       <EducationSection />
       
+      {/* Leadership Philosophy */}
+      <PhilosophySection />
+      
       {/* Contact / CTA */}
       <ContactSection />
       
@@ -119,7 +122,7 @@ function HeroSection() {
               </h1>
               
               <p className="text-xl md:text-2xl text-gray-300 max-w-2xl leading-relaxed">
-                Real Estate Investment & Asset Management Executive with <span className="text-emerald-400 font-semibold">25+ years</span> and <span className="text-emerald-400 font-semibold">$1B+</span> in transactions across multifamily, mixed-use, and cross-border projects.
+                Real Estate Investment & Asset Management Executive with <span className="text-emerald-400 font-semibold">25+ years</span> of experience and <span className="text-emerald-400 font-semibold">$1B+</span> in transactions. Specializing in NOI optimization, portfolio strategy, investor reporting, and governance—with a strong focus on AI-assisted underwriting and predictive asset management.
               </p>
             </div>
             
@@ -268,36 +271,40 @@ function AboutSection() {
               <div className="font-mono text-sm text-emerald uppercase tracking-wider mb-3">
                 Executive Profile
               </div>
-              <h2 className="font-display text-4xl md:text-5xl font-bold text-charcoal mb-6">
-                Delivering Investor Confidence Through Disciplined Financial Oversight
+              <h2 className="font-display text-4xl md:text-5xl font-bold text-charcoal">
+                Execution, Stewardship, and Clarity
               </h2>
             </div>
             
             <div className="space-y-4 text-slate leading-relaxed">
               <p className="text-lg">
-                As a seasoned Real Estate Investment and Asset Management Executive, I bring over two decades of expertise in scaling funds, optimizing net operating income, and delivering measurable results for investors across multifamily, mixed-use, and international real estate projects.
+                My professional orientation is deeply rooted in execution and stewardship. I am known for translating investment theses into operational reality—driving NOI optimization, stabilizing assets, managing downside risk, and ensuring that reporting, governance, and capital discipline remain as strong as underwriting assumptions.
               </p>
               
               <p>
-                My approach combines traditional asset management discipline with cutting-edge technology. I have pioneered the use of AI-driven underwriting and automated reporting systems that improve accuracy, enhance transparency, and provide robust downside protection for stakeholders.
+                A defining feature of my approach is clarity. I have built reporting frameworks and governance structures that reduce surprises, accelerate decision-making, and strengthen trust between operators, investors, and capital partners. My leadership has directly contributed to increased LP satisfaction, retention, and repeat capital commitments by replacing reactive reporting with forward-looking, decision-oriented insight.
               </p>
               
               <p>
-                With an MBA from the University of Chicago Booth School of Business and CCIM certification, I have successfully managed portfolios exceeding $250 million, directed capital planning initiatives, and built governance frameworks that have increased limited partner satisfaction and retention by over 30%.
+                In recent years, I have focused on AI-assisted asset management and digital transformation, applying technology not as a replacement for judgment, but as a force multiplier for experienced professionals. I have implemented AI-supported underwriting, stress-testing, variance monitoring, and investor reporting workflows—improving transparency, accuracy, and downside protection while maintaining strict human oversight and governance.
+              </p>
+              
+              <p>
+                I combine analytical rigor with strategic intuition, comfortable operating in ambiguity, particularly in complex, long-cycle investments where market dynamics, human behavior, and capital constraints intersect. I value disciplined thinking, ethical decision-making, and long-term relationships over short-term optimization.
               </p>
             </div>
             
             <div className="pt-6">
               <h3 className="font-display text-xl font-bold text-charcoal mb-4">
-                Key Achievements
+                Professional Strengths
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <AchievementItem text="Managed $250M+ multifamily & mixed-use portfolio" />
-                <AchievementItem text="Built variance & forecasting dashboards" />
-                <AchievementItem text="Increased LP retention by 30%+" />
-                <AchievementItem text="Supported $200M+ in capital commitments" />
-                <AchievementItem text="AI-driven underwriting & stress-testing" />
-                <AchievementItem text="On-time, on-budget CapEx delivery" />
+                <AchievementItem text="Translating investment theses into operational reality" />
+                <AchievementItem text="Building trust-driven relationships with capital partners" />
+                <AchievementItem text="Implementing AI-assisted asset management systems" />
+                <AchievementItem text="Designing forward-looking investor reporting frameworks" />
+                <AchievementItem text="Scaling portfolios from inception to institutional size" />
+                <AchievementItem text="Leading with respect, mentorship, and accountability" />
               </div>
             </div>
           </div>
@@ -325,7 +332,7 @@ function CompetenciesSection() {
             Core Competencies
           </div>
           <h2 className="font-display text-4xl md:text-5xl font-bold text-charcoal">
-            Strategic Leadership Across the Investment Lifecycle
+            Expertise at the Intersection of Capital, Operations, and Technology
           </h2>
         </div>
         
@@ -609,6 +616,71 @@ function EducationCard({ degree, institution, year, description }: { degree: str
         {description}
       </p>
     </Card>
+  );
+}
+
+function PhilosophySection() {
+  return (
+    <section className="py-24 bg-white">
+      <div className="container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left: Content - 7 columns */}
+          <div className="lg:col-span-7 space-y-6">
+            <div>
+              <div className="font-mono text-sm text-emerald uppercase tracking-wider mb-3">
+                Leadership Philosophy
+              </div>
+              <h2 className="font-display text-4xl md:text-5xl font-bold text-charcoal">
+                Intellectually Curious, Disciplined, and Human-Centered
+              </h2>
+            </div>
+            
+            <div className="space-y-4 text-slate leading-relaxed">
+              <p className="text-lg">
+                On a personal level, I am intellectually curious, reflective, and candid. I am energized by meaningful responsibility, complex systems, and environments where trust and accountability matter. I am known for asking hard questions early—believing that well-framed questions prevent expensive mistakes later.
+              </p>
+              
+              <p>
+                While demanding of myself and the standards around me, I lead with respect, mentorship, and a belief that strong teams outperform individual brilliance. I operate at the intersection of real estate, capital, and technology, focused on building resilient portfolios, transparent investor relationships, and asset management systems designed for the next market cycle.
+              </p>
+              
+              <p>
+                My professional foundation rests on three pillars: analytical rigor, strategic intuition, and ethical stewardship. I believe that clear communication, forward-thinking governance, and human-centered leadership create the conditions for sustainable value creation.
+              </p>
+            </div>
+          </div>
+          
+          {/* Right: Key principles - 5 columns */}
+          <div className="lg:col-span-5 space-y-4">
+            <Card className="p-6 border-border hover:border-emerald transition-all duration-300">
+              <h3 className="font-display text-lg font-bold text-charcoal mb-4">Core Principles</h3>
+              <div className="space-y-3 text-slate">
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald mt-2 flex-shrink-0" />
+                  <p className="text-sm">Disciplined thinking over short-term optimization</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald mt-2 flex-shrink-0" />
+                  <p className="text-sm">Ethical decision-making and long-term relationships</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald mt-2 flex-shrink-0" />
+                  <p className="text-sm">Clarity and transparency in all communications</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald mt-2 flex-shrink-0" />
+                  <p className="text-sm">Technology as a force multiplier, not a replacement</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald mt-2 flex-shrink-0" />
+                  <p className="text-sm">Strong teams outperform individual brilliance</p>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
