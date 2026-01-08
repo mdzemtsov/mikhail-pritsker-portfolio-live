@@ -296,15 +296,15 @@ function AboutSection() {
             
             <div className="pt-6">
               <h3 className="font-display text-xl font-bold text-charcoal mb-4">
-                Professional Strengths
+                Core Professional Strengths
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <AchievementItem text="Translating investment theses into operational reality" />
-                <AchievementItem text="Building trust-driven relationships with capital partners" />
-                <AchievementItem text="Implementing AI-assisted asset management systems" />
-                <AchievementItem text="Designing forward-looking investor reporting frameworks" />
-                <AchievementItem text="Scaling portfolios from inception to institutional size" />
-                <AchievementItem text="Leading with respect, mentorship, and accountability" />
+                <AchievementItem text="Asset & Portfolio Leadership at Scale ($250M+ multifamily, 15,000+ hectares)" />
+                <AchievementItem text="NOI Optimization & Financial Discipline through diagnostic intervention" />
+                <AchievementItem text="Investor Relations & Institutional-Grade Reporting (30%+ LP retention increase)" />
+                <AchievementItem text="Capital Strategy, Governance & Risk Management (capital-owner mindset)" />
+                <AchievementItem text="AI, Analytics & Modern Asset Management (decision-augmentation approach)" />
+                <AchievementItem text="Development & Complex Project Leadership ($1B+ cross-border initiatives)" />
               </div>
             </div>
           </div>
@@ -334,11 +334,15 @@ function CompetenciesSection() {
           <h2 className="font-display text-4xl md:text-5xl font-bold text-charcoal">
             Expertise at the Intersection of Capital, Operations, and Technology
           </h2>
+          <p className="text-lg text-slate mt-6 leading-relaxed">
+            I operate at the intersection of capital, operations, and trust. My career reflects a rare blend of hands-on asset management, strategic portfolio oversight, capital stewardship, and institutional-grade investor communication—a combination that few professionals genuinely possess at scale.
+          </p>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <CompetencyCard
             title="Asset & Portfolio Leadership"
+            description="Diagnostic and intervention-driven approach to managing large, complex portfolios including $250M+ multifamily, mixed-use, and 15,000+ hectare land portfolios across multiple market cycles."
             items={[
               "Asset & Portfolio Management",
               "NOI Optimization & Variance Analysis",
@@ -348,6 +352,7 @@ function CompetenciesSection() {
           />
           <CompetencyCard
             title="Investment & Risk"
+            description="Capital-owner mindset with downside-focused underwriting, real-world execution risk awareness, and governance frameworks aligned with institutional oversight standards."
             items={[
               "Underwriting & AI-based Stress Testing",
               "Risk Management & Governance",
@@ -357,6 +362,7 @@ function CompetenciesSection() {
           />
           <CompetencyCard
             title="Capital & Investors"
+            description="Institutional-grade investor communication with proven ability to improve LP satisfaction and retention by 30%+ through transparency, consistency, and credibility."
             items={[
               "Investor Relations & Reporting",
               "Capital Planning & Deployment",
@@ -368,9 +374,12 @@ function CompetenciesSection() {
         
         {/* Technology & Tools */}
         <div className="mt-16 pt-16 border-t border-border">
-          <h3 className="font-display text-2xl font-bold text-charcoal mb-8">
+          <h3 className="font-display text-2xl font-bold text-charcoal mb-4">
             Technology & Analytics Expertise
           </h3>
+          <p className="text-slate mb-8 leading-relaxed">
+            Hands-on with modern analytical tools and AI-assisted decision-making. I position AI correctly as a decision-augmentation tool, not a replacement for judgment—a perspective that is balanced, credible, and trusted by sophisticated investors.
+          </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <TechBadge name="Yardi" />
             <TechBadge name="RealPage" />
@@ -382,17 +391,65 @@ function CompetenciesSection() {
             <TechBadge name="AI Underwriting" />
           </div>
         </div>
+        
+        {/* Cross-Border & Development */}
+        <div className="mt-16 pt-16 border-t border-border">
+          <h3 className="font-display text-2xl font-bold text-charcoal mb-4">
+            Development & Cross-Border Expertise
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h4 className="font-display font-bold text-charcoal mb-3">Complex Development Leadership</h4>
+              <ul className="space-y-2 text-slate text-sm">
+                <li className="flex items-start gap-2">
+                  <span className="text-emerald mt-1">•</span>
+                  <span>$1B+ Caribbean private-island development with branded residences</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-emerald mt-1">•</span>
+                  <span>1,250+ unit mixed-use pipelines in Miami/WPB</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-emerald mt-1">•</span>
+                  <span>Entitlement, zoning, feasibility & master-planning</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-display font-bold text-charcoal mb-3">Multicultural & International Execution</h4>
+              <ul className="space-y-2 text-slate text-sm">
+                <li className="flex items-start gap-2">
+                  <span className="text-emerald mt-1">•</span>
+                  <span>Fluent in English & Russian; working Spanish</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-emerald mt-1">•</span>
+                  <span>Experience across US, Europe, Russia/CIS, Caribbean, Asia</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-emerald mt-1">•</span>
+                  <span>Negotiation with global investors, governments & regulators</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-function CompetencyCard({ title, items }: { title: string; items: string[] }) {
+function CompetencyCard({ title, description, items }: { title: string; description?: string; items: string[] }) {
   return (
     <Card className="p-6 border-border hover:border-emerald transition-all duration-300 hover:shadow-lg">
-      <h3 className="font-display text-xl font-bold text-charcoal mb-4">
+      <h3 className="font-display text-xl font-bold text-charcoal mb-3">
         {title}
       </h3>
+      {description && (
+        <p className="text-xs text-slate mb-4 leading-relaxed">
+          {description}
+        </p>
+      )}
       <ul className="space-y-3">
         {items.map((item, index) => (
           <li key={index} className="flex items-start gap-2">
@@ -676,6 +733,20 @@ function PhilosophySection() {
                   <p className="text-sm">Strong teams outperform individual brilliance</p>
                 </div>
               </div>
+            </Card>
+            
+            <Card className="p-6 border-border hover:border-emerald transition-all duration-300">
+              <h3 className="font-display text-lg font-bold text-charcoal mb-4">Leadership Style</h3>
+              <div className="space-y-2 text-slate text-sm">
+                <p><span className="font-semibold">Strategic but grounded</span> — sees the big picture while understanding operational detail</p>
+                <p><span className="font-semibold">Calm under pressure</span> — particularly effective during underperformance or transition</p>
+                <p><span className="font-semibold">High-trust communicator</span> — credible with boards, investors, and senior partners</p>
+                <p><span className="font-semibold">Mentor-oriented</span> — actively develops analysts and junior team members</p>
+                <p><span className="font-semibold">Ethics- and governance-driven</span> — long-term reputation over short-term wins</p>
+              </div>
+              <p className="text-xs text-slate italic mt-4 pt-4 border-t border-border">
+                Not a headline executive — the executive boards rely on when things must work.
+              </p>
             </Card>
           </div>
         </div>
