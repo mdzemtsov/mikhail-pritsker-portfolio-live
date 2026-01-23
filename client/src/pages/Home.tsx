@@ -61,18 +61,18 @@ function Navigation() {
       scrolled ? 'bg-background/95 backdrop-blur-sm border-b border-border' : 'bg-transparent'
     }`}>
       <div className="container mx-auto">
-        <div className="flex items-center justify-between h-20">
-          <div className="font-display text-xl font-bold text-charcoal">
+        <div className="flex items-center justify-between h-24">
+          <div className="font-display text-2xl font-bold text-charcoal">
             Mikhail Pritsker
           </div>
           <div className="hidden md:flex items-center gap-8">
-            <a href="#about" className="text-sm text-slate hover:text-emerald transition-colors">About</a>
-            <a href="#experience" className="text-sm text-slate hover:text-emerald transition-colors">Experience</a>
-            <a href="#competencies" className="text-sm text-slate hover:text-emerald transition-colors">Expertise</a>
-            <a href="#contact" className="text-sm text-slate hover:text-emerald transition-colors">Contact</a>
+            <a href="#about" className="text-base text-slate hover:text-emerald transition-colors">About</a>
+            <a href="#experience" className="text-base text-slate hover:text-emerald transition-colors">Experience</a>
+            <a href="#competencies" className="text-base text-slate hover:text-emerald transition-colors">Expertise</a>
+            <a href="#contact" className="text-base text-slate hover:text-emerald transition-colors">Contact</a>
           </div>
           <a href="#contact">
-            <Button variant="default" size="sm" className="bg-primary hover:bg-primary/90">
+            <Button variant="default" size="default" className="bg-primary hover:bg-primary/90">
               Get in Touch
             </Button>
           </a>
