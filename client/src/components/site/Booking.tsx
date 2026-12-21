@@ -198,9 +198,9 @@ export default function Booking({ initialSession, initialTopic }: { initialSessi
                   }`}
                 >
                   <span>
-                    <span className="flex items-baseline gap-3">
+                    <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                       <span className="font-display italic text-goldsoft">{s.no}</span>
-                      <span className="text-[1.15rem] font-semibold">{s.name}</span>
+                      <span className="whitespace-nowrap text-[1.15rem] font-semibold">{s.name}</span>
                       {s.featured && (
                         <span className="rounded-full bg-gold px-2 py-0.5 text-[0.7rem] font-bold uppercase tracking-wider text-ink">
                           Most requested
