@@ -2,7 +2,18 @@
 // The amount comes from shared/sessions.ts, never from the browser.
 // Requires STRIPE_SECRET_KEY in the Vercel project (production environment).
 
-import { findSession } from "../shared/sessions";
+// Vercel runs each file in api/ on its own, so the server-side price catalog is
+// inlined here. client/src/lib/api-catalog.test.ts keeps it in sync with shared/sessions.ts.
+type Priced = { id: string; name: string; duration: string; price: number; priceLabel: string };
+const CATALOG: Record<string, Priced> = {
+  decision: { id: "decision", name: "Decision Session", duration: "90 minutes · video call", price: 150000, priceLabel: "$1,500" },
+  advisory: { id: "advisory", name: "Advisory Month", duration: "4 sessions over 30 days", price: 600000, priceLabel: "$6,000" },
+  mentoring: { id: "mentoring", name: "Mentoring Program", duration: "6 weekly sessions", price: 300000, priceLabel: "$3,000" },
+};
+const BOOKING_EMAIL = "mdpritsker@gmail.com";
+function findSession(id: string): Priced | undefined {
+  return Object.hasOwn(CATALOG, id) ? CATALOG[id] : undefined;
+}
 
 type Req = { method?: string; body?: unknown };
 type Res = {
