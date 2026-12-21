@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { themeImage, useTheme } from "@/lib/theme";
 import { SESSIONS, TOPICS, type SessionId } from "@shared/sessions";
 import { buildDays, formatSlot } from "@/lib/booking";
 
@@ -15,10 +16,10 @@ function Stepper({ step }: { step: number }) {
           <span
             className={`flex h-7 items-center gap-2 rounded-full px-3 text-[0.78rem] font-semibold tracking-wide transition-all ${
               i === step
-                ? "bg-gold text-ink"
+                ? "bg-golddeep text-goldink"
                 : i < step
                   ? "bg-gold/15 text-goldsoft"
-                  : "bg-cream/5 text-cream/45"
+                  : "bg-cream/5 text-cream/60"
             }`}
             aria-current={i === step ? "step" : undefined}
           >
@@ -33,6 +34,7 @@ function Stepper({ step }: { step: number }) {
 }
 
 export default function Booking({ initialSession, initialTopic }: { initialSession?: SessionId; initialTopic?: string }) {
+  const theme = useTheme();
   const [step, setStep] = useState(0);
   const [sessionId, setSessionId] = useState<SessionId | null>(initialSession ?? null);
   const [topic, setTopic] = useState<string | null>(initialTopic ?? null);
@@ -136,13 +138,14 @@ export default function Booking({ initialSession, initialTopic }: { initialSessi
       <aside className="glass relative order-2 overflow-hidden rounded-3xl p-6 md:p-8 lg:order-1">
         {session && (
           <img
-            src={session.image}
+            src={themeImage(theme, session.imageLight, session.image)}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+            className="summary-photo pointer-events-none absolute inset-0 h-full w-full object-cover"
             loading="lazy"
           />
         )}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-card/60" />
         <div className="relative">
           <p className="eyebrow">Your booking</p>
           {session ? (
@@ -153,15 +156,15 @@ export default function Booking({ initialSession, initialTopic }: { initialSessi
               <p className="mt-6 font-display text-[2.6rem] leading-none gold-text">{session.priceLabel}</p>
               <dl className="mt-8 space-y-4 border-t border-rule pt-6 text-[0.95rem]">
                 <div>
-                  <dt className="text-cream/50">Topic</dt>
+                  <dt className="text-cream/60">Topic</dt>
                   <dd className="mt-0.5">{topicObj?.title ?? "—"}</dd>
                 </div>
                 <div>
-                  <dt className="text-cream/50">Requested time</dt>
+                  <dt className="text-cream/60">Requested time</dt>
                   <dd className="mt-0.5">{slot ?? "—"}</dd>
                 </div>
                 <div>
-                  <dt className="text-cream/50">Payment</dt>
+                  <dt className="text-cream/60">Payment</dt>
                   <dd className="mt-0.5">{pay === "card" ? "Card, on the next step" : "Invoice after confirmation"}</dd>
                 </div>
               </dl>
@@ -202,7 +205,7 @@ export default function Booking({ initialSession, initialTopic }: { initialSessi
                       <span className="font-display italic text-goldsoft">{s.no}</span>
                       <span className="whitespace-nowrap text-[1.15rem] font-semibold">{s.name}</span>
                       {s.featured && (
-                        <span className="rounded-full bg-gold px-2 py-0.5 text-[0.7rem] font-bold uppercase tracking-wider text-ink">
+                        <span className="rounded-full bg-golddeep px-2 py-0.5 text-[0.7rem] font-bold uppercase tracking-wider text-goldink">
                           Most requested
                         </span>
                       )}
@@ -256,7 +259,7 @@ export default function Booking({ initialSession, initialTopic }: { initialSessi
                     setTime(d.times[0] ?? null);
                   }}
                   className={`flex w-[5.2rem] shrink-0 snap-start flex-col items-center rounded-2xl border py-3 transition-all ${
-                    date === d.date ? "border-gold bg-gold text-ink" : "border-rule bg-cream/[0.02] hover:border-gold/50"
+                    date === d.date ? "border-golddeep bg-golddeep text-goldink" : "border-rule bg-cream/[0.02] hover:border-gold/50"
                   }`}
                 >
                   <span className="text-[0.75rem] font-semibold uppercase tracking-wider">{d.weekday}</span>

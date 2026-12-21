@@ -1,20 +1,22 @@
 import { useEffect, useState } from "react";
 import { SITE } from "@/lib/site";
+import { themeImage, themeSrcSet, useTheme } from "@/lib/theme";
 
 export default function Thanks() {
   const [paid, setPaid] = useState(false);
+  const theme = useTheme();
   useEffect(() => setPaid(new URLSearchParams(window.location.search).get("paid") === "1"), []);
   return (
     <section className="grain relative isolate flex min-h-[90svh] items-center overflow-hidden pb-20 pt-32" aria-labelledby="thanks-title">
       <img
-        src="/images/sales/office-view-900.webp"
-        srcSet="/images/sales/office-view-900.webp 900w, /images/sales/office-view.webp 2000w"
+        src={themeImage(theme, "/images/sales/office-day-900.webp", "/images/sales/office-view-900.webp")}
+        srcSet={themeSrcSet(theme, "/images/sales/office-day.webp", "/images/sales/office-view.webp")}
         sizes="100vw"
         alt=""
         aria-hidden="true"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/80" />
+      <div aria-hidden="true" className="shade-photo absolute inset-0 -z-10" />
       <div className="container-site">
         <div className="glass mx-auto max-w-[44rem] rounded-3xl p-8 text-center md:p-14" role="status">
           <p className="eyebrow justify-center">{paid ? "Payment received" : "Thank you"}</p>

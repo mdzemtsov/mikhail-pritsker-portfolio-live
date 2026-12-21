@@ -15,7 +15,8 @@ export interface Session {
   description: string;
   includes: string[];
   forWhom: string;
-  image: string;
+  image: string; // dark theme
+  imageLight: string; // light theme (default)
   featured?: boolean;
 }
 
@@ -38,6 +39,7 @@ export const SESSIONS: Session[] = [
     ],
     forWhom: "Owners, investors and executives facing a specific high-stakes decision.",
     image: "/images/sales/room-dusk.webp",
+    imageLight: "/images/sales/room-day.webp",
   },
   {
     id: "advisory",
@@ -57,6 +59,7 @@ export const SESSIONS: Session[] = [
     ],
     forWhom: "Owners and teams running a portfolio, a capital raise or an active transaction.",
     image: "/images/sales/office-view.webp",
+    imageLight: "/images/sales/office-day.webp",
     featured: true,
   },
   {
@@ -77,6 +80,7 @@ export const SESSIONS: Session[] = [
     ],
     forWhom: "Analysts, associates and new portfolio leads stepping up.",
     image: "/images/sales/topic-mentoring.webp",
+    imageLight: "/images/sales/topic-mentoring-day.webp",
   },
 ];
 
@@ -88,7 +92,8 @@ export interface Topic {
   id: string;
   title: string;
   text: string;
-  image: string;
+  image: string; // dark theme
+  imageLight: string; // light theme (default)
 }
 
 export const TOPICS: Topic[] = [
@@ -97,36 +102,42 @@ export const TOPICS: Topic[] = [
     title: "AI in real estate",
     text: "Where automation actually saves an investment team time: underwriting, reporting, leasing and asset management — and where it quietly creates new risk.",
     image: "/images/sales/topic-ai.webp",
+    imageLight: "/images/sales/topic-ai-day.webp",
   },
   {
     id: "strategy",
     title: "Strategic decisions",
     text: "Acquire, hold, refinance or sell. How to frame the choice, what the spreadsheet leaves out, and how to commit without regret.",
     image: "/images/sales/topic-strategy.webp",
+    imageLight: "/images/sales/topic-strategy-day.webp",
   },
   {
     id: "capital",
     title: "Capital & investors",
     text: "Raising equity, keeping LPs informed, explaining a bad quarter before they ask. Structure, communication and trust.",
     image: "/images/sales/topic-capital.webp",
+    imageLight: "/images/sales/topic-capital-day.webp",
   },
   {
     id: "asset",
     title: "Asset management",
     text: "Occupancy, expenses, stabilization. Making sure ten property managers and one owner are looking at the same numbers.",
     image: "/images/sales/topic-asset.webp",
+    imageLight: "/images/sales/topic-asset-day.webp",
   },
   {
     id: "partners",
     title: "Partnerships & JVs",
     text: "Homebuilder JVs, GP agreements, the first disagreement. What to agree on paper before the money moves.",
     image: "/images/sales/topic-partners.webp",
+    imageLight: "/images/sales/topic-partners-day.webp",
   },
   {
     id: "land",
     title: "Land & development",
     text: "The land you already own, and whether it is worth investing in it again. Entitlements, timing and the cost of waiting.",
     image: "/images/sales/land-aerial.webp",
+    imageLight: "/images/sales/topic-land-day.webp",
   },
 ];
 

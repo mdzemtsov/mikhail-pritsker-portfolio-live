@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useLocation } from "wouter";
 import { SITE, isPublicBuild } from "@/lib/site";
 import { getRouteMeta } from "@/lib/route-meta";
+import { toggleTheme, useTheme } from "@/lib/theme";
 
 const NAV = [
   { label: "Sessions", href: "/sessions" },
@@ -29,6 +30,40 @@ function Mark() {
   );
 }
 
+function SunIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+      <circle cx="12" cy="12" r="4.2" />
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" />
+    </svg>
+  );
+}
+
+function ThemeToggle({ className = "" }: { className?: string }) {
+  const theme = useTheme();
+  const dark = theme === "dark";
+  const label = dark ? "Switch to light theme" : "Switch to dark theme";
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={label}
+      title={label}
+      className={`flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:border-goldsoft hover:text-goldsoft ${className}`}
+    >
+      {dark ? <SunIcon /> : <MoonIcon />}
+    </button>
+  );
+}
+
 function Header({ hasNotes }: { isHome: boolean; hasNotes: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -53,7 +88,7 @@ function Header({ hasNotes }: { isHome: boolean; hasNotes: boolean }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled || open ? "glass shadow-[0_10px_40px_-20px_rgba(0,0,0,0.8)]" : "bg-transparent"
+        scrolled || open ? "glass header-shell" : "bg-transparent"
       }`}
     >
       <div className="container-site flex h-[4.5rem] items-center justify-between gap-6">
@@ -78,8 +113,13 @@ function Header({ hasNotes }: { isHome: boolean; hasNotes: boolean }) {
                 Book a session
               </a>
             </li>
+            <li>
+              <ThemeToggle />
+            </li>
           </ul>
         </nav>
+        <div className="relative z-10 flex items-center gap-3 lg:hidden">
+        <ThemeToggle />
         <button
           type="button"
           className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 lg:hidden"
@@ -100,6 +140,7 @@ function Header({ hasNotes }: { isHome: boolean; hasNotes: boolean }) {
             />
           </span>
         </button>
+        </div>
       </div>
       {open && (
         <div id="mobile-menu" className="border-t border-rule lg:hidden">

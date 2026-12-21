@@ -4,6 +4,7 @@ import { findVisibleNote, NOTE_AD_SLUG, NOTE_PATH, visibleNotes } from "@/conten
 import SecondQuestion, { startSecondQuestion } from "@/components/site/SecondQuestion";
 import { GuitarPickRink, MemoAnnotated, ParcelSplit, ReportingRow } from "@/components/site/V2Figures";
 import { SESSIONS, TOPICS } from "@shared/sessions";
+import { themeImage, themeSrcSet, useTheme } from "@/lib/theme";
 
 const STATS = [
   { value: "20+", label: "years in U.S. and international real estate" },
@@ -61,11 +62,12 @@ function Section({
 }
 
 function Hero() {
+  const theme = useTheme();
   return (
     <section aria-labelledby="hero-title" className="grain relative isolate flex min-h-[100svh] items-end overflow-hidden pb-16 pt-32 md:pb-24">
       <img
-        src="/images/sales/hero-night.webp"
-        srcSet="/images/sales/hero-night-900.webp 900w, /images/sales/hero-night.webp 2000w"
+        src={themeImage(theme, "/images/sales/hero-day.webp", "/images/sales/hero-night.webp")}
+        srcSet={themeSrcSet(theme, "/images/sales/hero-day.webp", "/images/sales/hero-night.webp")}
         sizes="100vw"
         alt=""
         aria-hidden="true"
@@ -74,7 +76,7 @@ function Hero() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(10,14,13,0.96)_0%,rgba(10,14,13,0.78)_38%,rgba(10,14,13,0.15)_75%,rgba(10,14,13,0.35)_100%)]"
+        className="shade-hero absolute inset-0 -z-10"
       />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent to-ink" />
 
@@ -98,12 +100,12 @@ function Hero() {
             </a>
           </div>
         </div>
-        <dl className="rise grid grid-cols-2 gap-x-6 gap-y-7 border-l border-rule pl-6 md:gap-y-9" style={{ ["--d" as string]: "320ms" }}>
+        <dl className="glass rise grid grid-cols-2 gap-x-6 gap-y-7 rounded-3xl p-6 md:gap-y-9 md:p-8" style={{ ["--d" as string]: "320ms" }}>
           {STATS.map((s) => (
             <div key={s.value}>
               <dt className="sr-only">{s.label}</dt>
               <dd className="font-display text-[1.9rem] leading-none text-goldsoft md:text-[2.3rem]">{s.value}</dd>
-              <dd className="mt-2 text-[0.85rem] leading-snug text-cream/60">{s.label}</dd>
+              <dd className="mt-2 text-[0.85rem] leading-snug text-cream/70">{s.label}</dd>
             </div>
           ))}
         </dl>
@@ -179,6 +181,7 @@ function Value() {
 }
 
 function Topics() {
+  const theme = useTheme();
   return (
     <Section id="topics" className="bg-night" aria-labelledby="topics-title">
       <div className="reveal flex flex-wrap items-end justify-between gap-6">
@@ -201,8 +204,8 @@ function Topics() {
             style={{ ["--d" as string]: `${(i % 3) * 90}ms` }}
           >
             <img
-              src={`${t.image.replace(".webp", "-900.webp")}`}
-              srcSet={`${t.image.replace(".webp", "-900.webp")} 900w, ${t.image} 1824w`}
+              src={themeImage(theme, t.imageLight, t.image).replace(".webp", "-900.webp")}
+              srcSet={`${themeImage(theme, t.imageLight, t.image).replace(".webp", "-900.webp")} 900w, ${themeImage(theme, t.imageLight, t.image)} 1824w`}
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               alt=""
               aria-hidden="true"
@@ -210,7 +213,7 @@ function Topics() {
               decoding="async"
               className="absolute inset-0 -z-20 h-full w-full object-cover"
             />
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/5" />
+            <div aria-hidden="true" className="topic-shade absolute inset-0 -z-10" />
             <span className="font-display text-[0.95rem] italic text-goldsoft">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="mt-2 text-[1.9rem] leading-tight">{t.title}</h3>
             <p className="mt-3 max-w-[36ch] text-[0.98rem] leading-relaxed text-cream/75">{t.text}</p>
@@ -264,7 +267,7 @@ function Sessions() {
           </article>
         ))}
       </div>
-      <p className="mt-8 text-[0.95rem] text-cream/50">
+      <p className="mt-8 text-[0.95rem] text-cream/65">
         Pay by card through Stripe, or request an invoice after your time is confirmed. Teams and retainers:{" "}
         <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Team session")}`} className="link-quiet">
           write to me
@@ -411,15 +414,20 @@ function Notes() {
 }
 
 function About() {
+  const theme = useTheme();
   return (
     <Section id="about" aria-labelledby="about-title">
       <span id="competencies" aria-hidden="true" className="block h-0" />
       <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
         <div className="reveal relative">
-          <div aria-hidden="true" className="absolute inset-x-6 bottom-0 top-10 rounded-[999px] bg-gradient-to-b from-gold/25 via-deep to-transparent blur-2xl" />
+          <div aria-hidden="true" className="only-dark absolute inset-x-6 bottom-0 top-10 rounded-[999px] bg-gradient-to-b from-gold/25 via-deep to-transparent blur-2xl" />
           <img
-            src="/images/mikhail-pritsker-portrait-dark-760.webp"
-            srcSet="/images/mikhail-pritsker-portrait-dark-760.webp 760w, /images/mikhail-pritsker-portrait-dark.webp 1520w"
+            src={themeImage(theme, "/images/mikhail-pritsker-portrait-760.webp", "/images/mikhail-pritsker-portrait-dark-760.webp")}
+            srcSet={
+              theme === "light"
+                ? "/images/mikhail-pritsker-portrait-760.webp 760w, /images/mikhail-pritsker-portrait.webp 1520w"
+                : "/images/mikhail-pritsker-portrait-dark-760.webp 760w, /images/mikhail-pritsker-portrait-dark.webp 1520w"
+            }
             sizes="(min-width: 1024px) 36vw, 80vw"
             width={760}
             height={950}
@@ -478,11 +486,12 @@ function About() {
 }
 
 function Cta() {
+  const theme = useTheme();
   return (
     <section id="contact" className="relative isolate overflow-hidden py-28 md:py-40" aria-labelledby="cta-title">
       <img
-        src="/images/sales/office-view-900.webp"
-        srcSet="/images/sales/office-view-900.webp 900w, /images/sales/office-view.webp 2000w"
+        src={themeImage(theme, "/images/sales/office-day-900.webp", "/images/sales/office-view-900.webp")}
+        srcSet={themeSrcSet(theme, "/images/sales/office-day.webp", "/images/sales/office-view.webp")}
         sizes="100vw"
         alt=""
         aria-hidden="true"
@@ -490,7 +499,7 @@ function Cta() {
         decoding="async"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/75" />
+      <div aria-hidden="true" className="shade-photo absolute inset-0 -z-10" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-transparent to-ink/60" />
       <div className="container-site text-center">
         <p className="eyebrow reveal justify-center">Work with me</p>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { SESSIONS, TOPICS, type SessionId } from "@shared/sessions";
 import Booking from "@/components/site/Booking";
 import { SITE } from "@/lib/site";
+import { themeImage, themeSrcSet, useTheme } from "@/lib/theme";
 
 function parseParams(): { session?: SessionId; topic?: string; cancelled?: boolean } {
   if (typeof window === "undefined") return {};
@@ -15,18 +16,19 @@ function parseParams(): { session?: SessionId; topic?: string; cancelled?: boole
 }
 
 function Hero() {
+  const theme = useTheme();
   return (
     <section className="grain relative isolate overflow-hidden pb-16 pt-36 md:pb-24 md:pt-44" aria-labelledby="sessions-title">
       <img
-        src="/images/sales/room-dusk-900.webp"
-        srcSet="/images/sales/room-dusk-900.webp 900w, /images/sales/room-dusk.webp 2000w"
+        src={themeImage(theme, "/images/sales/room-day-900.webp", "/images/sales/room-dusk-900.webp")}
+        srcSet={themeSrcSet(theme, "/images/sales/room-day.webp", "/images/sales/room-dusk.webp")}
         sizes="100vw"
         alt=""
         aria-hidden="true"
         fetchPriority="high"
         className="kenburns absolute inset-0 -z-20 h-full w-full object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/70" />
+      <div aria-hidden="true" className="shade-soft absolute inset-0 -z-10" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent to-ink" />
       <div className="container-site rise max-w-[56rem]">
         <p className="eyebrow">Work with me</p>
@@ -46,6 +48,7 @@ function Hero() {
 }
 
 function Formats() {
+  const theme = useTheme();
   return (
     <section className="py-20 md:py-28" aria-labelledby="formats-title">
       <div className="container-site">
@@ -66,7 +69,7 @@ function Formats() {
             >
               <div className="relative isolate h-52 overflow-hidden">
                 <img
-                  src={s.image.replace(".webp", "-900.webp")}
+                  src={themeImage(theme, s.imageLight, s.image).replace(".webp", "-900.webp")}
                   alt=""
                   aria-hidden="true"
                   loading="lazy"
