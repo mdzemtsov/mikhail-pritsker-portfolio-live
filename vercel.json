@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/work/tempo", "destination": "/#chapter-tempo", "permanent": true },
+    { "source": "/work/foxridge", "destination": "/#chapter-foxridge", "permanent": true },
+    { "source": "/work/land", "destination": "/#chapter-land", "permanent": true },
+    { "source": "/work", "destination": "/#work", "permanent": true },
+    { "source": "/notes/what-is-the-lease-worth", "destination": "/notes/how-many-apartments-does-a-3000-ad-buy", "permanent": true },
+    { "source": "/second-question", "destination": "/#q-01", "permanent": true }
+  ]
+}
