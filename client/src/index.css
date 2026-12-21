@@ -225,6 +225,75 @@
     text-decoration-thickness: 2px;
   }
 
+  /* Cinematic canvas (dark sections, imagery) */
+  .eyebrow-light {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9cc9bf;
+  }
+  .btn-light {
+    background: #f8f6f0;
+    color: #16252b;
+    border: 1px solid #f8f6f0;
+  }
+  .btn-light:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+  }
+  .btn-outline-light {
+    background: transparent;
+    color: #f8f6f0;
+    border: 1px solid rgba(248, 246, 240, 0.5);
+  }
+  .btn-outline-light:hover {
+    background: rgba(248, 246, 240, 0.12);
+    border-color: #f8f6f0;
+  }
+  .link-light {
+    color: #f8f6f0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: #9cc9bf;
+  }
+  .link-light:hover {
+    text-decoration-thickness: 2px;
+  }
+  .section-dark {
+    background-color: #0e1b20;
+    color: #e7e3d8;
+    background-image:
+      linear-gradient(rgba(156, 201, 191, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(156, 201, 191, 0.06) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+  .section-dark h2,
+  .section-dark h3 {
+    color: #f8f6f0;
+  }
+  .hero-shade {
+    background:
+      linear-gradient(90deg, rgba(9, 19, 23, 0.93) 0%, rgba(9, 19, 23, 0.82) 36%, rgba(9, 19, 23, 0.38) 68%, rgba(9, 19, 23, 0.28) 100%),
+      linear-gradient(180deg, rgba(9, 19, 23, 0.62) 0%, rgba(9, 19, 23, 0) 26%, rgba(9, 19, 23, 0) 60%, rgba(14, 27, 32, 0.92) 100%);
+  }
+  .portrait-blend {
+    -webkit-mask-image: radial-gradient(ellipse 74% 74% at 50% 42%, #000 56%, transparent 100%);
+    mask-image: radial-gradient(ellipse 74% 74% at 50% 42%, #000 56%, transparent 100%);
+  }
+  .media-frame {
+    overflow: hidden;
+    background: #16252b;
+  }
+  .media-frame img {
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .group:hover .media-frame img {
+    transform: scale(1.04);
+  }
+
   .field-label {
     display: block;
     font-size: 0.875rem;

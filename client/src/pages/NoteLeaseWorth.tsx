@@ -1,4 +1,4 @@
-import { Breadcrumb } from "@/components/site/PageBits";
+import { Breadcrumb, CaseFigure } from "@/components/site/PageBits";
 import LeaseCalculator from "@/components/site/LeaseCalculator";
 import { findVisibleNote, FIELD_NOTES } from "@/content/field-notes";
 import { formatMoney, oneWeekOfRent } from "@/lib/lease";
@@ -37,6 +37,10 @@ export default function NoteLeaseWorth() {
           )}
         </p>
       </header>
+
+      <div className="container-site mb-12">
+        <CaseFigure name="note-detail" alt="A lease document, pen and keys on a desk at dusk" caption="Illustrative image." />
+      </div>
 
       <div className="container-site">
         <div className="note-body max-w-[76ch]">

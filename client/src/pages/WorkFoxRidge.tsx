@@ -1,4 +1,4 @@
-import { Breadcrumb, CaseCta, PrototypeOnly, WorkMeta } from "@/components/site/PageBits";
+import { Breadcrumb, CaseCta, PrototypeOnly, WorkMeta, CaseFigure } from "@/components/site/PageBits";
 import { FoxRidgeFlow } from "@/components/site/Figures";
 
 export default function WorkFoxRidge() {
@@ -20,6 +20,10 @@ export default function WorkFoxRidge() {
           <WorkMeta items={["FoxRidge Equity Partners", "Co-Founder and Managing Partner", "Present"]} />
         </div>
       </header>
+
+      <div className="container-site mb-12">
+        <CaseFigure name="foxridge-build" alt="A mid-rise residential building under construction at dusk" />
+      </div>
 
       <div className="container-site">
         <div className="note-body max-w-[70ch]">

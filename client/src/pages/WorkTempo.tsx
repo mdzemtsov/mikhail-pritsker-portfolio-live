@@ -1,4 +1,4 @@
-import { Breadcrumb, CaseCta, WorkMeta } from "@/components/site/PageBits";
+import { Breadcrumb, CaseCta, WorkMeta, CaseFigure } from "@/components/site/PageBits";
 
 const REVIEW_ROWS = [
   "Physical occupancy",
@@ -35,6 +35,10 @@ export default function WorkTempo() {
           />
         </div>
       </header>
+
+      <div className="container-site mb-12">
+        <CaseFigure name="tempo-community" alt="Garden-style apartment buildings with lit windows at dusk" />
+      </div>
 
       <div className="container-site">
         <div className="note-body max-w-[70ch]">

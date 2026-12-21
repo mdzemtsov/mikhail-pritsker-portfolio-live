@@ -1,4 +1,4 @@
-import { Breadcrumb, CaseCta, WorkMeta } from "@/components/site/PageBits";
+import { Breadcrumb, CaseCta, WorkMeta, CaseFigure } from "@/components/site/PageBits";
 import { LandFramework } from "@/components/site/Figures";
 
 export default function WorkLand() {
@@ -27,6 +27,10 @@ export default function WorkLand() {
           />
         </div>
       </header>
+
+      <div className="container-site mb-12">
+        <CaseFigure name="land-fields" alt="Aerial view of open land parcels divided by country roads" />
+      </div>
 
       <div className="container-site">
         <div className="note-body max-w-[70ch]">

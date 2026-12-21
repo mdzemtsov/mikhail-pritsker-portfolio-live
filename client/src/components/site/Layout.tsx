@@ -17,15 +17,33 @@ export function navItems(hasNotes: boolean) {
 
 function Header({ isHome, hasNotes }: { isHome: boolean; hasNotes: boolean }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(true);
+  useEffect(() => {
+    if (!isHome) {
+      setScrolled(true);
+      return;
+    }
+    const onScroll = () => setScrolled(window.scrollY > 28);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome]);
+  const over = isHome && !scrolled && !open;
   const items = navItems(hasNotes);
   const href = (hash: string) => (isHome ? `#${hash}` : `/#${hash}`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur-sm">
+    <header
+      className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
+        over ? "border-transparent bg-transparent" : "border-rule bg-paper/95 backdrop-blur-sm"
+      }`}
+    >
       <div className="container-site flex h-16 items-center justify-between gap-6 md:h-[76px]">
         <a
           href="/"
-          className="font-display text-[1.35rem] font-semibold tracking-tight text-ink md:text-[1.5rem]"
+          className={`font-display text-[1.35rem] font-semibold tracking-tight md:text-[1.5rem] ${
+            over ? "text-paper" : "text-ink"
+          }`}
           aria-label="Mikhail Pritsker, home"
         >
           {SITE.name}
@@ -36,7 +54,9 @@ function Header({ isHome, hasNotes }: { isHome: boolean; hasNotes: boolean }) {
               <li key={n.hash}>
                 <a
                   href={href(n.hash)}
-                  className="text-[0.98rem] font-medium text-ink hover:text-teal"
+                  className={`text-[0.98rem] font-medium ${
+                    over ? "text-paper/90 hover:text-paper" : "text-ink hover:text-teal"
+                  }`}
                 >
                   {n.label}
                 </a>
@@ -46,7 +66,7 @@ function Header({ isHome, hasNotes }: { isHome: boolean; hasNotes: boolean }) {
         </nav>
         <button
           type="button"
-          className="btn btn-secondary btn-small md:hidden"
+          className={`btn btn-small md:hidden ${over ? "btn-outline-light" : "btn-secondary"}`}
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
@@ -80,12 +100,12 @@ function Footer({ isHome, hasNotes }: { isHome: boolean; hasNotes: boolean }) {
   const items = navItems(hasNotes);
   const href = (hash: string) => (isHome ? `#${hash}` : `/#${hash}`);
   return (
-    <footer className="mt-24 border-t border-rule bg-muted">
+    <footer className="mt-24 border-t border-white/10 bg-[#0e1b20] text-paper">
       <div className="container-site py-12">
         <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
-            <p className="font-display text-xl text-ink">{SITE.name}</p>
-            <p className="mt-2 max-w-xs text-[0.98rem] text-mutedtext">
+            <p className="font-display text-xl text-paper">{SITE.name}</p>
+            <p className="mt-2 max-w-xs text-[0.98rem] text-paper/65">
               Real estate investment and asset management. South Florida.
             </p>
           </div>
@@ -93,7 +113,7 @@ function Footer({ isHome, hasNotes }: { isHome: boolean; hasNotes: boolean }) {
             <ul className="space-y-2">
               {items.map((n) => (
                 <li key={n.hash}>
-                  <a href={href(n.hash)} className="link-quiet">
+                  <a href={href(n.hash)} className="link-light">
                     {n.label}
                   </a>
                 </li>
@@ -103,7 +123,7 @@ function Footer({ isHome, hasNotes }: { isHome: boolean; hasNotes: boolean }) {
           <div>
             <ul className="space-y-2">
               <li>
-                <a href={`mailto:${SITE.email}`} className="link-quiet">
+                <a href={`mailto:${SITE.email}`} className="link-light">
                   {SITE.email}
                 </a>
               </li>
@@ -112,7 +132,7 @@ function Footer({ isHome, hasNotes }: { isHome: boolean; hasNotes: boolean }) {
                   href={SITE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-quiet"
+                  className="link-light"
                 >
                   LinkedIn<span className="sr-only"> (opens in a new tab)</span>
                 </a>
@@ -122,7 +142,7 @@ function Footer({ isHome, hasNotes }: { isHome: boolean; hasNotes: boolean }) {
                   href={SITE.foxridge}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-quiet"
+                  className="link-light"
                 >
                   FoxRidge Equity Partners<span className="sr-only"> (opens in a new tab)</span>
                 </a>
@@ -130,7 +150,7 @@ function Footer({ isHome, hasNotes }: { isHome: boolean; hasNotes: boolean }) {
             </ul>
           </div>
         </div>
-        <p className="mt-10 border-t border-rule pt-6 text-sm text-mutedtext">
+        <p className="mt-10 border-t border-white/10 pt-6 text-sm text-paper/65">
           © {SITE.year} {SITE.name}
         </p>
       </div>

@@ -8,13 +8,12 @@ export function Section({
 }: {
   id?: string;
   children: ReactNode;
-  tone?: "paper" | "rule";
+  tone?: "paper" | "rule" | "dark";
 }) {
+  const toneClass =
+    tone === "rule" ? "border-t border-rule bg-card/60" : tone === "dark" ? "section-dark" : "";
   return (
-    <section
-      id={id}
-      className={`py-14 md:py-20 ${tone === "rule" ? "border-t border-rule bg-card/60" : ""}`}
-    >
+    <section id={id} className={`py-14 md:py-20 ${toneClass}`}>
       <div className="container-site">{children}</div>
     </section>
   );
@@ -96,5 +95,37 @@ export function PrototypeOnly({ children }: { children: ReactNode }) {
       <p className="mb-1 font-semibold text-[#8a1f24]">Prototype note — removed from the public build</p>
       {children}
     </div>
+  );
+}
+
+/** Illustrative imagery band for case and note pages. */
+export function CaseFigure({
+  name,
+  alt,
+  caption = "Illustrative image, not the actual property.",
+  className = "aspect-[21/9]",
+}: {
+  name: string;
+  alt: string;
+  caption?: string;
+  className?: string;
+}) {
+  return (
+    <figure>
+      <div className={`media-frame rounded-sm ${className}`}>
+        <img
+          src={`/images/editorial/${name}-800.webp`}
+          srcSet={`/images/editorial/${name}-800.webp 800w, /images/editorial/${name}.webp 1600w`}
+          sizes="(min-width: 1240px) 1200px, 100vw"
+          width={1600}
+          height={900}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
+      </div>
+      <figcaption className="mt-2 text-[0.85rem] text-mutedtext">{caption}</figcaption>
+    </figure>
   );
 }

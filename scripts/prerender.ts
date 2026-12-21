@@ -34,9 +34,13 @@ const preloads = ["source-serif-4", "source-sans-3"]
   .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`)
   .join("\n    ");
 
+const heroPreload =
+  '<link rel="preload" as="image" href="/images/editorial/hero-coast-1200.webp" imagesrcset="/images/editorial/hero-coast-1200.webp 1200w, /images/editorial/hero-coast.webp 2400w" imagesizes="100vw" fetchpriority="high" />';
+
 function fill(url: string): string {
   const { html, head } = mod.render(url);
   let out = template;
+  if (url === "/") out = out.replace("</title>", "</title>\n    " + heroPreload);
   if (out.includes("<!--app-head-->")) out = out.replace("<!--app-head-->", head);
   else out = out.replace(/<title>[^<]*<\/title>/, head);
   if (cssMatch && cssText) {
