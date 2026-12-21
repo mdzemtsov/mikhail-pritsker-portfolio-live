@@ -46,7 +46,7 @@ export default function Home() {
 }
 
 function Navigation() {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(() => typeof window !== 'undefined' && window.scrollY > 50);
   
   useEffect(() => {
     const handleScroll = () => {
@@ -62,14 +62,16 @@ function Navigation() {
     }`}>
       <div className="container mx-auto">
         <div className="flex items-center justify-between h-24">
-          <div className="font-display text-2xl font-bold text-charcoal">
+          <div className={`font-display text-2xl font-bold transition-colors duration-300 ${
+            scrolled ? 'text-charcoal' : 'text-white'
+          }`}>
             Mikhail Pritsker
           </div>
           <div className="hidden md:flex items-center gap-8">
-            <a href="#about" className="text-base text-slate hover:text-emerald transition-colors">About</a>
-            <a href="#experience" className="text-base text-slate hover:text-emerald transition-colors">Experience</a>
-            <a href="#competencies" className="text-base text-slate hover:text-emerald transition-colors">Expertise</a>
-            <a href="#contact" className="text-base text-slate hover:text-emerald transition-colors">Contact</a>
+            <a href="#about" className={`text-base font-medium transition-colors ${scrolled ? 'text-charcoal/80 hover:text-emerald' : 'text-white/90 hover:text-emerald-300'}`}>About</a>
+            <a href="#experience" className={`text-base font-medium transition-colors ${scrolled ? 'text-charcoal/80 hover:text-emerald' : 'text-white/90 hover:text-emerald-300'}`}>Experience</a>
+            <a href="#competencies" className={`text-base font-medium transition-colors ${scrolled ? 'text-charcoal/80 hover:text-emerald' : 'text-white/90 hover:text-emerald-300'}`}>Expertise</a>
+            <a href="#contact" className={`text-base font-medium transition-colors ${scrolled ? 'text-charcoal/80 hover:text-emerald' : 'text-white/90 hover:text-emerald-300'}`}>Contact</a>
           </div>
           <a href="#contact">
             <Button variant="default" size="default" className="bg-primary hover:bg-primary/90">
@@ -87,12 +89,19 @@ function HeroSection() {
     <section className="relative min-h-screen flex items-center pt-20">
       {/* Background image with overlay */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-charcoal/95 via-charcoal/90 to-slate/85 z-10" />
         <img 
           src="/images/svN6mnAhoghJ.webp" 
           alt="Luxury real estate architecture"
           fetchPriority="high"
           className="w-full h-full object-cover"
+        />
+        {/* charcoal -> slate overlay (rgba of the design tokens) */}
+        <div
+          className="absolute inset-0 z-10"
+          style={{
+            background:
+              "linear-gradient(100deg, rgba(24,27,35,0.88) 0%, rgba(24,27,35,0.74) 45%, rgba(24,27,35,0.30) 100%)",
+          }}
         />
       </div>
       
