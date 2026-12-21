@@ -31,18 +31,18 @@ describe("route metadata (prototype build)", () => {
     );
   });
 
-  it("the note is prerendered without an invented publication date", () => {
+  it("the approved launch note uses its real publication date", () => {
     expect(prerenderPaths()).toContain("/notes/how-many-apartments-does-a-3000-ad-buy");
     const head = renderHead(getRouteMeta("/notes/how-many-apartments-does-a-3000-ad-buy"));
     expect(head).toContain("noindex");
-    expect(head).toContain("dateCreated");
-    expect(head).not.toContain("datePublished");
+    expect(head).toContain("datePublished");
+    expect(head).not.toContain("dateCreated");
   });
 
   it("private drafts are listed but not prerendered as pages", () => {
     const drafts = visibleNotes().filter((n) => n.status === "draft");
-    expect(drafts.length).toBe(3);
-    for (const d of drafts.slice(1)) expect(prerenderPaths()).not.toContain(`/notes/${d.slug}`);
+    expect(drafts.length).toBe(2);
+    for (const d of drafts) expect(prerenderPaths()).not.toContain(`/notes/${d.slug}`);
   });
 
   it("head never contains a phone number, removed claims or old titles", () => {

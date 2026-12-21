@@ -37,7 +37,7 @@ export const FIELD_NOTES: FieldNote[] = [
     date: "2026-12-21",
     category: "Asset management",
     readingMinutes: 2,
-    status: "draft",
+    status: "approved",
     linkTopic: "advisory",
     body: [
       "Suppose a property manager calls on Monday. We’re ten apartments short of our month-end target. Can we put another $3,000 into Google?",

@@ -8,3 +8,4 @@ export function render(url: string): { html: string; head: string } {
 }
 
 export { prerenderPaths };
+export const routeMeta = getRouteMeta;

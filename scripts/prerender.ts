@@ -59,7 +59,12 @@ for (const p of paths) {
 fs.writeFileSync(path.join(publicDir, "404.html"), fill("/__not-found"));
 console.log("prerendered 404.html");
 
-const indexable = paths.filter((p) => p !== "/__not-found");
+// Canonical pages only: skip the 404 and old URLs that redirect elsewhere.
+const indexable = paths.filter((p) => {
+  if (p === "/__not-found") return false;
+  const meta = mod.routeMeta(p);
+  return !meta.refreshTo && (!meta.canonicalPath || meta.canonicalPath === p);
+});
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
