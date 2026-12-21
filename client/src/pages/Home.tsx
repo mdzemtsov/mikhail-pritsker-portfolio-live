@@ -6,7 +6,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Mail, Linkedin, Phone, MapPin, Download, ExternalLink } from "lucide-react";
+import { Mail, Linkedin, MapPin, Download, ExternalLink } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export default function Home() {
@@ -123,7 +123,7 @@ function HeroSection() {
             <div className="space-y-4">
               <div className="inline-block">
                 <div className="font-mono text-sm text-emerald-400 tracking-wider uppercase mb-2">
-                  Vice President - Asset Management
+                  Real Estate Investment & Asset Management
                 </div>
                 <div className="h-0.5 w-24 bg-emerald-400" />
               </div>
@@ -133,14 +133,14 @@ function HeroSection() {
               </h1>
               
               <p className="text-xl md:text-2xl text-gray-300 max-w-2xl leading-relaxed">
-                Real Estate Investment & Asset Management Executive with <span className="text-emerald-400 font-semibold">25+ years</span> of experience and <span className="text-emerald-400 font-semibold">$1B+</span> in transactions. Specializing in NOI optimization, portfolio strategy, investor reporting, and governance—with a strong focus on AI-assisted underwriting and predictive asset management.
+                Real Estate Investment & Asset Management executive with more than two decades of experience across land, development and operating portfolios. Focused on NOI optimization, investor relations, reporting and governance, with hands-on AI-assisted underwriting and analysis.
               </p>
             </div>
             
             <div className="flex flex-wrap gap-4">
               <a href="#contact">
                 <Button size="lg" className="bg-emerald-600 hover:bg-emerald-700 text-white">
-                  Schedule Consultation
+                  Get in touch
                   <ExternalLink className="ml-2 h-4 w-4" />
                 </Button>
               </a>
@@ -157,10 +157,6 @@ function HeroSection() {
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-emerald-400" />
                 <span className="text-sm">Parkland, Florida</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-emerald-400" />
-                <span className="text-sm">+1 786 828 9533</span>
               </div>
             </div>
           </div>
@@ -212,10 +208,10 @@ function MetricsSection() {
       
       <div className="container relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-          <MetricCard number="25+" label="Years Experience" />
-          <MetricCard number="$1B+" label="Total Transactions" />
-          <MetricCard number="$250M+" label="Portfolio Managed" />
-          <MetricCard number="30%+" label="LP Retention Increase" />
+          <MetricCard number="$250M+" label="Tempo portfolio managed (2023 – July 2025)" />
+          <MetricCard number="15,000+" label="Hectares (City Asset Management, 2011 – 2018)" />
+          <MetricCard number="10+" label="Property managers coordinated" />
+          <MetricCard number="CCIM" label="Commercial Investment Member" />
         </div>
       </div>
     </section>
@@ -314,10 +310,10 @@ function AboutSection() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <AchievementItem text="Asset & Portfolio Leadership at Scale ($250M+ multifamily, 15,000+ hectares)" />
                 <AchievementItem text="NOI Optimization & Financial Discipline through diagnostic intervention" />
-                <AchievementItem text="Investor Relations & Institutional-Grade Reporting (30%+ LP retention increase)" />
+                <AchievementItem text="Investor Relations & Institutional-Grade Reporting" />
                 <AchievementItem text="Capital Strategy, Governance & Risk Management (capital-owner mindset)" />
                 <AchievementItem text="AI, Analytics & Modern Asset Management (decision-augmentation approach)" />
-                <AchievementItem text="Development & Complex Project Leadership ($1B+ cross-border initiatives)" />
+                <AchievementItem text="Development & Complex Project Leadership (cross-border initiatives)" />
               </div>
             </div>
           </div>
@@ -375,7 +371,7 @@ function CompetenciesSection() {
           />
           <CompetencyCard
             title="Capital & Investors"
-            description="Institutional-grade investor communication with proven ability to improve LP satisfaction and retention by 30%+ through transparency, consistency, and credibility."
+            description="Institutional-grade investor communication through transparency, consistency, and credibility."
             items={[
               "Investor Relations & Reporting",
               "Capital Planning & Deployment",
@@ -416,7 +412,7 @@ function CompetenciesSection() {
               <ul className="space-y-2 text-slate text-sm">
                 <li className="flex items-start gap-2">
                   <span className="text-emerald mt-1">•</span>
-                  <span>$1B+ Caribbean private-island development with branded residences</span>
+                  <span>Projected $1B+ Caribbean private-island resort development with branded residences (pre-development)</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-emerald mt-1">•</span>
@@ -498,16 +494,27 @@ function ExperienceSection() {
         
         <div className="space-y-12">
           <ExperienceCard
+            company="FoxRidge Equity Partners"
+            role="Co-Founder and Managing Partner"
+            period="Present"
+            location="Texas & South Florida"
+            description="Focused on U.S. multifamily investments. I helped build the way we source opportunities, test underwriting assumptions, work with equity partners and monitor performance after closing."
+            achievements={[
+              "Works alongside capital partners on how major decisions are made before closing"
+            ]}
+          />
+
+          <ExperienceCard
             company="Tempo Family of Funds & Syndications"
             role="Director, Asset Management"
             period="2023 - July 2025"
             location="Florida, USA"
             description="Oversaw $250M+ multifamily and mixed-use portfolio in lease-up and stabilization phases, driving NOI growth, occupancy, and marketing alignment with investment objectives."
             achievements={[
-              "Delivered quarterly/ad hoc investor reports and validated monthly cash flow distributions to LPs, improving transparency and boosting retention by 30%+",
+              "Delivered quarterly/ad hoc investor reports and validated monthly cash flow distributions to LPs, improving transparency",
               "Built and managed variance, forecasting, and cash-flow dashboards, reducing financial surprises and improving planning accuracy",
-              "Designed and controlled CapEx programs across multiple assets; completed on time and on budget while increasing long-term asset value",
-              "Leveraged Yardi, CoStar, and BI tools to deliver investor dashboards and variance analysis, reducing manual reporting requests by 50%",
+              "Designed and controlled CapEx programs across multiple assets",
+              "Leveraged Yardi, CoStar, and BI tools to deliver investor dashboards and variance analysis",
               "Partnered with executive leadership to shape capital allocation strategy, aligning portfolio decisions with long-term fund objectives"
             ]}
             image="/images/8dIQHTOPbFhi.webp"
@@ -518,7 +525,7 @@ function ExperienceSection() {
             role="Director of Development"
             period="2021 - 2023"
             location="Miami, FL"
-            description="Directed master planning, negotiations, and partnerships for a $1B+ Caribbean private-island development with branded residences and sustainable infrastructure."
+            description="Directed master planning, negotiations, and partnerships for a projected $1B+ Caribbean private-island resort development with branded residences (pre-development)."
             achievements={[
               "Led financial modeling, market analysis, and risk assessment, ensuring investment viability and alignment with strategic goals",
               "Advanced Miami/WPB mixed-use pipeline (1,250+ units) through concept design, zoning approvals, and feasibility studies",
@@ -575,25 +582,27 @@ function ExperienceCard({
   location: string; 
   description: string; 
   achievements: string[];
-  image: string;
+  image?: string;
 }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      {/* Left: Image - 4 columns */}
-      <div className="lg:col-span-4">
-        <div className="aspect-[4/3] relative overflow-hidden rounded-sm">
-          <img 
-            src={image} 
-            alt={company}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover"
-          />
+      {/* Left: Image - 4 columns (no stock photo used when none is approved) */}
+      {image && (
+        <div className="lg:col-span-4">
+          <div className="aspect-[4/3] relative overflow-hidden rounded-sm">
+            <img
+              src={image}
+              alt={company}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
-      </div>
-      
+      )}
+
       {/* Right: Content - 8 columns */}
-      <div className="lg:col-span-8 space-y-4">
+      <div className={`${image ? "lg:col-span-8" : "lg:col-span-12 max-w-4xl"} space-y-4`}>
         <div>
           <h3 className="font-display text-2xl font-bold text-charcoal mb-1">
             {role}
@@ -788,17 +797,11 @@ function ContactSection() {
               Ready to Discuss Your Next Investment Opportunity?
             </h2>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              I'm available for VP-level positions in asset management, portfolio strategy, and real estate investment leadership.
+              If you're reviewing a portfolio, considering a partnership or building an investment team, I'd be glad to hear what you're working on. A few lines of context are enough.
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
-            <ContactCard
-              icon={<Phone className="h-6 w-6" />}
-              label="Phone"
-              value="+1 786 828 9533"
-              href="tel:+17868289533"
-            />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 max-w-2xl mx-auto">
             <ContactCard
               icon={<Mail className="h-6 w-6" />}
               label="Email"
@@ -816,7 +819,7 @@ function ContactSection() {
           <div className="pt-8">
             <a href="mailto:mdpritsker@gmail.com">
               <Button size="lg" className="bg-emerald-600 hover:bg-emerald-700 text-white">
-                Schedule a Consultation
+                Get in touch
                 <Mail className="ml-2 h-5 w-5" />
               </Button>
             </a>
@@ -859,9 +862,6 @@ function Footer() {
             </a>
             <a href="mailto:mdpritsker@gmail.com" className="text-gray-400 hover:text-emerald-400 transition-colors">
               <Mail className="h-5 w-5" />
-            </a>
-            <a href="tel:+17868289533" className="text-gray-400 hover:text-emerald-400 transition-colors">
-              <Phone className="h-5 w-5" />
             </a>
           </div>
         </div>
