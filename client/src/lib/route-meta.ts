@@ -1,5 +1,5 @@
 import { SITE, isPublicBuild } from "@/lib/site";
-import { FIELD_NOTES, visibleNotes, NOTE_PATH } from "@/content/field-notes";
+import { FIELD_NOTES, visibleNotes, NOTE_PATH, NOTE_AD_SLUG } from "@/content/field-notes";
 
 export interface RouteMeta {
   path: string;
@@ -10,6 +10,9 @@ export interface RouteMeta {
   ogImage?: string;
   ogType: "website" | "article";
   jsonLd: Record<string, unknown>[];
+  /** Canonical target for redirect pages (old URLs). */
+  canonicalPath?: string;
+  refreshTo?: string;
 }
 
 export const PERSON_JSONLD = {
@@ -32,53 +35,29 @@ export const PERSON_JSONLD = {
     name: "CCIM — Certified Commercial Investment Member",
   },
   homeLocation: { "@type": "Place", name: "South Florida" },
-  image: `${SITE.url}/images/mikhail-pritsker-portrait.webp`,
-  email: `mailto:${SITE.email}`,
   sameAs: [SITE.linkedin],
 };
 
-const WORK_ROUTES: RouteMeta[] = [
-  {
-    path: "/work/tempo",
-    title: "Tempo: comparing 50 properties run by different managers | Mikhail Pritsker",
-    description:
-      "How I worked with more than ten property management firms on a $250M+ multifamily and mixed-use portfolio to establish common reporting standards with our GP partners.",
-    indexable: true,
-    ogImage: "/og/tempo.jpg",
-    ogType: "article",
-    jsonLd: [],
-  },
-  {
-    path: "/work/foxridge",
-    title: "FoxRidge: building an investment business from the ground up | Mikhail Pritsker",
-    description:
-      "How an acquisition moves through FoxRidge Equity Partners — broker coverage, screening, underwriting review, the capital partner decision and operating oversight.",
-    indexable: true,
-    ogImage: "/og/foxridge.jpg",
-    ogType: "article",
-    jsonLd: [],
-  },
-  {
-    path: "/work/land",
-    title: "Land: when should a landowner sell or bring in a developer? | Mikhail Pritsker",
-    description:
-      "A framework for comparing a land sale with a homebuilder joint venture — timing of proceeds, control, development obligations and risk — from asset management of a 15,000+ hectare land portfolio.",
-    indexable: true,
-    ogImage: "/og/land.jpg",
-    ogType: "article",
-    jsonLd: [],
-  },
-];
+export const ALIAS_MAP: Record<string, string> = {
+  "/work/tempo": "/#chapter-tempo",
+  "/work/foxridge": "/#chapter-foxridge",
+  "/work/land": "/#chapter-land",
+  "/work": "/#work",
+  "/notes/what-is-the-lease-worth": NOTE_PATH(NOTE_AD_SLUG),
+  "/second-question": "/#q-01",
+};
 
 function noteRoute(): RouteMeta | undefined {
-  const note = FIELD_NOTES.find((n) => n.slug === "what-is-the-lease-worth");
+  const note = FIELD_NOTES.find((n) => n.slug === NOTE_AD_SLUG);
   if (!note) return undefined;
   const isApproved = note.status === "approved";
   const article: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: note.title,
-    description: note.summary,
+    alternativeHeadline: note.subtitle,
+    description: note.subtitle,
+    isPartOf: { "@type": "Blog", name: "The second question" },
     author: { "@type": "Person", name: SITE.name, url: `${SITE.url}/` },
     publisher: { "@type": "Person", name: SITE.name, url: `${SITE.url}/` },
     mainEntityOfPage: `${SITE.url}${NOTE_PATH(note.slug)}`,
@@ -86,10 +65,10 @@ function noteRoute(): RouteMeta | undefined {
   };
   return {
     path: NOTE_PATH(note.slug),
-    title: `${note.title} | Mikhail Pritsker`,
-    description: note.summary,
+    title: `${note.title} | The second question by Mikhail Pritsker`,
+    description: note.subtitle,
     indexable: isApproved,
-    ogImage: "/og/lease-worth.jpg",
+    ogImage: "/og/note.jpg",
     ogType: "article",
     jsonLd: [article],
   };
@@ -107,17 +86,30 @@ export function getRouteMeta(path: string): RouteMeta {
   const all: RouteMeta[] = [
     {
       path: "/",
-      title: SITE.title,
-      description: SITE.description,
+      title: "Mikhail Pritsker | The second question",
+      description:
+        "Mikhail Pritsker — real estate investor and operator. Co-Founder & Managing Partner of FoxRidge Equity Partners, South Florida. The question I ask after the obvious one.",
       indexable: true,
       ogImage: "/og/home.jpg",
       ogType: "website",
       jsonLd: [],
     },
-    ...WORK_ROUTES,
     ...(noteRoute() ? [noteRoute()!] : []),
   ];
   const found = all.find((r) => r.path === p);
+  if (!found && p in ALIAS_MAP) {
+    const to = ALIAS_MAP[p];
+    return {
+      path: p,
+      title: `Moved | ${SITE.name}`,
+      description: `This page has moved to ${to}.`,
+      indexable: false,
+      ogType: "website",
+      jsonLd: [],
+      canonicalPath: to.split("#")[0],
+      refreshTo: `0; url=${to}`,
+    };
+  }
   const base = found ?? {
     path: p,
     title: `Page not found | ${SITE.name}`,
@@ -136,8 +128,10 @@ export function getRouteMeta(path: string): RouteMeta {
 
 /** Paths prerendered to static HTML at build time. */
 export function prerenderPaths(): string[] {
-  const paths = ["/", ...WORK_ROUTES.map((r) => r.path)];
-  for (const n of visibleNotes()) paths.push(NOTE_PATH(n.slug));
+  const paths = ["/", ...Object.keys(ALIAS_MAP)];
+  for (const n of visibleNotes()) {
+    if (n.status === "approved" || n.slug === NOTE_AD_SLUG) paths.push(NOTE_PATH(n.slug));
+  }
   return paths;
 }
 
@@ -145,14 +139,15 @@ const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export function renderHead(meta: RouteMeta): string {
-  const canonical = `${SITE.url}${meta.path === "/" ? "/" : meta.path}`;
-  const robots = meta.indexable ? "index, follow" : "noindex, nofollow";
+  const canonical = `${SITE.url}${meta.canonicalPath ?? (meta.path === "/" ? "/" : meta.path)}`;
+  const robots = meta.indexable ? "index, follow" : "noindex, follow";
   const ld = meta.jsonLd
     .map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`)
     .join("\n    ");
   return [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
+    meta.refreshTo ? `<meta http-equiv="refresh" content="${esc(meta.refreshTo)}" />` : "",
     `<link rel="canonical" href="${canonical}" />`,
     `<meta name="robots" content="${robots}" />`,
     `<meta property="og:type" content="${meta.ogType}" />`,
