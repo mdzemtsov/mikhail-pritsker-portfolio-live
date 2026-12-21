@@ -61,10 +61,56 @@ function Section({
   );
 }
 
+function Stats({ className = "" }: { className?: string }) {
+  return (
+    <dl className={`rise grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 ${className}`} style={{ ["--d" as string]: "320ms" }}>
+      {STATS.map((s) => (
+        <div key={s.value} className="border-l border-rule pl-4">
+          <dt className="sr-only">{s.label}</dt>
+          <dd className="font-display text-[1.5rem] leading-none text-goldsoft md:text-[1.7rem]">{s.value}</dd>
+          <dd className="mt-2 text-[0.8rem] leading-snug text-cream/70">{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Portrait() {
+  return (
+    <figure
+      className="rise relative mx-auto w-[68%] max-w-[17.5rem] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mx-0 lg:w-full lg:max-w-[25rem] lg:self-end"
+      style={{ ["--d" as string]: "160ms" }}
+    >
+      <div
+        aria-hidden="true"
+        className="portrait-arch absolute -inset-3 bg-gold/25 blur-2xl md:-inset-5"
+      />
+      <div className="portrait-arch relative overflow-hidden border border-gold/50 bg-gradient-to-b from-night via-ink to-ink shadow-[0_40px_80px_-40px_var(--card-shadow)]">
+        <div className="relative aspect-[4/5]">
+          <img
+            src="/images/mikhail-pritsker-portrait-cut-760.webp"
+            srcSet="/images/mikhail-pritsker-portrait-cut-600.webp 600w, /images/mikhail-pritsker-portrait-cut-760.webp 760w, /images/mikhail-pritsker-portrait-cut.webp 1520w"
+            sizes="(min-width: 1024px) 25rem, 68vw"
+            width={760}
+            height={950}
+            alt="Mikhail Pritsker, founder and managing partner, in a navy suit."
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full origin-top scale-[1.16] object-cover object-top"
+          />
+        </div>
+      </div>
+      <figcaption className="mt-4 text-center text-[0.78rem] font-semibold uppercase tracking-[0.18em] text-cream/60 lg:text-right">
+        Mikhail Pritsker · Founder & Managing Partner
+      </figcaption>
+    </figure>
+  );
+}
+
 function Hero() {
   const theme = useTheme();
   return (
-    <section aria-labelledby="hero-title" className="grain relative isolate flex min-h-[100svh] items-end overflow-hidden pb-16 pt-32 md:pb-24">
+    <section aria-labelledby="hero-title" className="grain relative isolate overflow-hidden pb-16 pt-28 md:pb-20 lg:pb-12 lg:pt-28">
       <img
         src={themeImage(theme, "/images/sales/hero-day.webp", "/images/sales/hero-night.webp")}
         srcSet={themeSrcSet(theme, "/images/sales/hero-day.webp", "/images/sales/hero-night.webp")}
@@ -74,24 +120,26 @@ function Hero() {
         fetchPriority="high"
         className="kenburns absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]"
       />
-      <div
-        aria-hidden="true"
-        className="shade-hero absolute inset-0 -z-10"
-      />
+      <div aria-hidden="true" className="shade-hero absolute inset-0 -z-10" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent to-ink" />
 
-      <div className="container-site grid items-end gap-12 lg:grid-cols-[1.25fr_0.75fr]">
-        <div className="max-w-[54rem]">
+      <div className="container-site grid gap-y-9 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1.08fr_0.92fr] lg:grid-rows-[auto_auto_1fr] lg:items-end lg:gap-x-14 lg:gap-y-5">
+        <div className="lg:col-start-1 lg:row-start-1">
           <p className="eyebrow rise">Strategic counsel · South Florida</p>
-          <h1 id="hero-title" className="rise mt-7 text-[3.3rem] leading-[0.98] tracking-[-0.03em] sm:text-[4.6rem] md:text-[5.6rem] lg:text-[6.4rem]" style={{ ["--d" as string]: "80ms" }}>
+          <h1 id="hero-title" className="rise mt-6 text-[3.1rem] leading-[0.98] tracking-[-0.03em] sm:text-[4.4rem] md:text-[5rem] lg:text-[5.1rem]" style={{ ["--d" as string]: "80ms" }}>
             Your next big decision
             <br className="hidden sm:block" /> deserves a <span className="display-italic">second mind.</span>
           </h1>
-          <p className="rise mt-7 max-w-[40rem] text-[1.15rem] text-cream/80 md:text-[1.3rem]" style={{ ["--d" as string]: "160ms" }}>
+        </div>
+
+        <Portrait />
+
+        <div className="lg:col-start-1 lg:row-start-2">
+          <p className="rise max-w-[40rem] text-[1.1rem] text-cream/80 md:text-[1.15rem]" style={{ ["--d" as string]: "220ms" }}>
             I’m Mikhail Pritsker. For two decades I’ve bought, built and run real estate — now I sit down with
             owners, teams and the people stepping up into the job, and we work through the decision together.
           </p>
-          <div className="rise mt-10 flex flex-wrap items-center gap-4" style={{ ["--d" as string]: "240ms" }}>
+          <div className="rise mt-7 flex flex-wrap items-center gap-4" style={{ ["--d" as string]: "280ms" }}>
             <a href="/sessions#book" className="btn btn-primary text-[1.05rem]">
               Book a session <span aria-hidden="true">→</span>
             </a>
@@ -100,15 +148,8 @@ function Hero() {
             </a>
           </div>
         </div>
-        <dl className="glass rise grid grid-cols-2 gap-x-6 gap-y-7 rounded-3xl p-6 md:gap-y-9 md:p-8" style={{ ["--d" as string]: "320ms" }}>
-          {STATS.map((s) => (
-            <div key={s.value}>
-              <dt className="sr-only">{s.label}</dt>
-              <dd className="font-display text-[1.9rem] leading-none text-goldsoft md:text-[2.3rem]">{s.value}</dd>
-              <dd className="mt-2 text-[0.85rem] leading-snug text-cream/70">{s.label}</dd>
-            </div>
-          ))}
-        </dl>
+
+        <Stats className="lg:col-start-1 lg:row-start-3 lg:self-end lg:pb-2" />
       </div>
     </section>
   );

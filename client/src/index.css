@@ -409,6 +409,9 @@
   .shade-soft {
     background: color-mix(in oklab, var(--c-ink) var(--shade-soft), transparent);
   }
+  .portrait-arch {
+    border-radius: 999px 999px 1.5rem 1.5rem;
+  }
   .summary-photo {
     opacity: var(--summary-photo);
   }
