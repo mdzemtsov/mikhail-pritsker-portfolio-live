@@ -83,9 +83,13 @@ function Portrait() {
     >
       <div
         aria-hidden="true"
-        className="portrait-arch absolute -inset-3 bg-gold/25 blur-2xl md:-inset-5"
+        className="absolute -inset-4 rounded-[2.6rem] bg-gold/20 blur-2xl md:-inset-6"
       />
-      <div className="portrait-arch relative overflow-hidden border border-gold/50 bg-gradient-to-b from-night via-ink to-ink shadow-[0_40px_80px_-40px_var(--card-shadow)]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-2.5 rounded-[2.35rem] border border-gold/40 md:-inset-3"
+      />
+      <div className="relative overflow-hidden rounded-[2rem] border border-gold/50 bg-gradient-to-b from-night via-ink to-ink shadow-[0_40px_80px_-40px_var(--card-shadow)]">
         <div className="relative aspect-[4/5]">
           <img
             src="/images/mikhail-pritsker-portrait-cut-760.webp"
@@ -96,7 +100,7 @@ function Portrait() {
             alt="Mikhail Pritsker, founder and managing partner, in a navy suit."
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 h-full w-full origin-top scale-[1.16] object-cover object-top"
+            className="absolute inset-0 h-full w-full origin-top scale-[1.1] object-cover object-top"
           />
         </div>
       </div>
