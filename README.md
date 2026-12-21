@@ -6,9 +6,17 @@ relations, and AI-assisted underwriting and asset management.
 
 ## Live site
 
-**https://mikhail-pritsker-portfolio.vercel.app**
+**https://mdpritsker.com** (`www.mdpritsker.com` redirects to it)
 
-Hosted on Vercel (project `mikhail-pritsker-portfolio`, team *MIkhail Pritsker's projects*).
+Also available at `mikhail-pritsker-portfolio.vercel.app`. Hosted on Vercel (project
+`mikhail-pritsker-portfolio`, team *MIkhail Pritsker's projects*). DNS is managed at GoDaddy:
+
+| Record | Name | Value |
+| ------ | ---- | ----- |
+| A      | @    | 216.198.79.1, 64.29.17.1 |
+| CNAME  | www  | 78ebcdc5673733a7.vercel-dns-017.com |
+
+Pushes to `main` in `mdzemtsov/mikhail-pritsker-portfolio` deploy to production automatically.
 
 ## Tech stack
 
