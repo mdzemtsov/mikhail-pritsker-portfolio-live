@@ -86,11 +86,21 @@ export function getRouteMeta(path: string): RouteMeta {
   const all: RouteMeta[] = [
     {
       path: "/",
-      title: "Mikhail Pritsker | The second question",
+      title: "Mikhail Pritsker | Strategic counsel for real estate decisions",
       description:
-        "Mikhail Pritsker — real estate investor and operator. Co-Founder & Managing Partner of FoxRidge Equity Partners, South Florida. The question I ask after the obvious one.",
+        "Mikhail Pritsker — real estate investor and operator, Co-Founder & Managing Partner of FoxRidge Equity Partners, South Florida. Book a decision session, advisory month or mentoring program.",
       indexable: true,
       ogImage: "/og/home.jpg",
+      ogType: "website",
+      jsonLd: [],
+    },
+    {
+      path: "/sessions",
+      title: "Book a session | Mikhail Pritsker",
+      description:
+        "Decision Session, Advisory Month or Mentoring Program with Mikhail Pritsker. Pick a topic and a time, pay by card or request an invoice.",
+      indexable: true,
+      ogImage: "/og/sessions.jpg",
       ogType: "website",
       jsonLd: [],
     },
@@ -128,7 +138,7 @@ export function getRouteMeta(path: string): RouteMeta {
 
 /** Paths prerendered to static HTML at build time. */
 export function prerenderPaths(): string[] {
-  const paths = ["/", ...Object.keys(ALIAS_MAP)];
+  const paths = ["/", "/sessions", "/sessions/thanks", ...Object.keys(ALIAS_MAP)];
   for (const n of visibleNotes()) {
     if (n.status === "approved" || n.slug === NOTE_AD_SLUG) paths.push(NOTE_PATH(n.slug));
   }

@@ -16,10 +16,10 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/source-sans-3':
+      '@fontsource-variable/fraunces':
         specifier: ^5.3.2
         version: 5.3.2
-      '@fontsource-variable/source-serif-4':
+      '@fontsource-variable/source-sans-3':
         specifier: ^5.3.2
         version: 5.3.2
       '@hookform/resolvers':
@@ -679,11 +679,11 @@ packages:
   '@floating-ui/utils@0.2.10':
     resolution: {integrity: sha512-aGTxbpbg8/b5JfU1HXSrbH3wXZuLPJcNEcZQFMxLs3oSzgtVu6nFPkbbGGUvBcUjKV2YyB9Wxxabo+HEH9tcRQ==}
 
+  '@fontsource-variable/fraunces@5.3.2':
+    resolution: {integrity: sha512-OGyiJOTaae2Wf6PO26LGuXTAgZTV11gb0vqs+F6xpmk5OkUvnCArlIT//2yV78XgYGvrgDPUJzC4Gq9jdso7DQ==}
+
   '@fontsource-variable/source-sans-3@5.3.2':
     resolution: {integrity: sha512-G1t3yt64PlbNXspYNxXe3chh/cv6K1gTOmV36MCaDkmfTyNOaUB7Aqhs/ceUlOxIDvn1rOpwV2eViE/ke+F+Gw==}
-
-  '@fontsource-variable/source-serif-4@5.3.2':
-    resolution: {integrity: sha512-Ln8jJcT7PsLnzDs2t3VdebJxi6VLGaRdHSpeuKq5rAj3i4hBLloJtC66t087eMi3SolETmmXKEh8XsmdmLopAg==}
 
   '@hookform/resolvers@5.2.2':
     resolution: {integrity: sha512-A/IxlMLShx3KjV/HeTcTfaMxdwy690+L/ZADoeaTltLx+CVuzkeVIPuybK3jrRfw7YZnmdKsVVHAlEPIAEUNlA==}
@@ -4173,9 +4173,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.10': {}
 
-  '@fontsource-variable/source-sans-3@5.3.2': {}
+  '@fontsource-variable/fraunces@5.3.2': {}
 
-  '@fontsource-variable/source-serif-4@5.3.2': {}
+  '@fontsource-variable/source-sans-3@5.3.2': {}
 
   '@hookform/resolvers@5.2.2(react-hook-form@7.64.0(react@19.2.1))':
     dependencies:

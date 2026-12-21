@@ -34,8 +34,8 @@ export default function DraftRequest({
   const dark = variant === "dark";
   const field = dark
     ? "w-full border border-slate bg-transparent px-3 py-2 text-[1rem] text-cream placeholder:text-cream/50"
-    : "w-full border border-input bg-card px-3 py-2 text-[1rem] text-ink placeholder:text-slate";
-  const lab = dark ? "text-[0.85rem] font-bold uppercase tracking-wider text-peach" : "text-[0.85rem] font-bold uppercase tracking-wider text-vermilion";
+    : "w-full border border-input bg-card px-3 py-2 text-[1rem] text-cream placeholder:text-cream/40";
+  const lab = dark ? "text-[0.85rem] font-bold uppercase tracking-wider text-peach" : "text-[0.85rem] font-bold uppercase tracking-wider text-gold";
 
   const copy = async () => {
     try {
@@ -64,7 +64,7 @@ export default function DraftRequest({
       <div
         id={panelId}
         hidden={!open}
-        className={`mt-4 border p-4 md:p-5 ${dark ? "border-slate bg-ink/60" : "border-ink bg-card shadow-[6px_6px_0_#d9d4c5]"}`}
+        className={`mt-4 border p-4 md:p-5 ${dark ? "border-slate bg-ink/60" : "border-rule bg-cream/[0.03]"}`}
       >
         <p className={dark ? "text-[0.95rem] text-cream/85" : "text-[0.95rem] text-mutedtext"}>
           Draft your note to Mikhail below. Edit anything. Nothing is sent from this site.

@@ -28,7 +28,7 @@ const cssMatch = template.match(/<link rel="stylesheet"[^>]*href="\/assets\/([^"
 const cssText = cssMatch ? fs.readFileSync(path.join(assetsDir, cssMatch[1]), "utf8") : "";
 const latin = (prefix: string) =>
   assetFiles.find((f) => f.startsWith(`${prefix}-latin-wght-normal`) && f.endsWith(".woff2"));
-const preloads = ["source-serif-4", "source-sans-3"]
+const preloads = ["fraunces", "source-sans-3"]
   .map(latin)
   .filter((f): f is string => !!f)
   .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`)

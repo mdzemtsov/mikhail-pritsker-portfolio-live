@@ -19,7 +19,7 @@ export default function NoteAdBuy() {
         </nav>
         <p className="eyebrow mt-10">{note.series}</p>
         <h1 className="mt-3 max-w-[20ch] text-[2.3rem] leading-[1.05] md:text-[3.6rem]">{note.title}</h1>
-        <p className="mt-4 font-display text-[1.25rem] text-ink/80 md:text-[1.4rem]">{note.subtitle}</p>
+        <p className="mt-4 font-display text-[1.25rem] text-cream/75 md:text-[1.4rem]">{note.subtitle}</p>
         <p className="mt-6 inline-block border border-vermilion px-2 py-0.5 text-[0.8rem] font-bold uppercase tracking-wider text-vermilion">
           Illustrative example
         </p>
@@ -40,7 +40,7 @@ export default function NoteAdBuy() {
             <DraftRequest offer={note.linkTopic} label={NOTE_INVITE[note.linkTopic]} />
           </div>
         )}
-        <aside className="mt-12 max-w-[64ch] border-t border-ink pt-6">
+        <aside className="mt-12 max-w-[64ch] border-t border-rule pt-6">
           <p className="font-display text-[1.3rem]">What would you check first?</p>
           <p className="mt-2">
             Send me the short version.{" "}
