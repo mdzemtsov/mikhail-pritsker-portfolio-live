@@ -6,7 +6,14 @@ import path from "path";
 import { defineConfig } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime()];
+// The Manus runtime is only needed inside the Manus preview/editor. On Vercel it
+// would inline ~360 KB of runtime code into index.html, so it is skipped there.
+const plugins = [
+  react(),
+  tailwindcss(),
+  jsxLocPlugin(),
+  ...(process.env.VERCEL ? [] : [vitePluginManusRuntime()]),
+];
 
 export default defineConfig({
   plugins,

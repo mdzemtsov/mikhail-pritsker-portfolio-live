@@ -89,8 +89,9 @@ function HeroSection() {
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-br from-charcoal/95 via-charcoal/90 to-slate/85 z-10" />
         <img 
-          src="/images/svN6mnAhoghJ.jpeg" 
+          src="/images/svN6mnAhoghJ.webp" 
           alt="Luxury real estate architecture"
+          fetchPriority="high"
           className="w-full h-full object-cover"
         />
       </div>
@@ -98,8 +99,9 @@ function HeroSection() {
       {/* Abstract geometric overlay */}
       <div className="absolute inset-0 z-20 opacity-30">
         <img 
-          src="/images/hero-abstract.png" 
+          src="/images/hero-abstract.webp" 
           alt=""
+          decoding="async"
           className="w-full h-full object-cover mix-blend-overlay"
         />
       </div>
@@ -196,7 +198,7 @@ function MetricsSection() {
     <section className="py-20 bg-white relative overflow-hidden">
       {/* Subtle grid pattern background */}
       <div className="absolute inset-0 opacity-30">
-        <img src="/images/portfolio-pattern.png" alt="" className="w-full h-full object-cover" />
+        <img src="/images/portfolio-pattern.webp" alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
       </div>
       
       <div className="container relative z-10">
@@ -255,8 +257,10 @@ function AboutSection() {
             <div className="relative">
               <div className="aspect-[4/5] relative overflow-hidden rounded-sm">
                 <img 
-                  src="/images/EmGwkEvEdr8I.jpg" 
+                  src="/images/EmGwkEvEdr8I.webp" 
                   alt="Professional office environment"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -497,7 +501,7 @@ function ExperienceSection() {
               "Leveraged Yardi, CoStar, and BI tools to deliver investor dashboards and variance analysis, reducing manual reporting requests by 50%",
               "Partnered with executive leadership to shape capital allocation strategy, aligning portfolio decisions with long-term fund objectives"
             ]}
-            image="/images/8dIQHTOPbFhi.jpg"
+            image="/images/8dIQHTOPbFhi.webp"
           />
           
           <ExperienceCard
@@ -511,7 +515,7 @@ function ExperienceSection() {
               "Advanced Miami/WPB mixed-use pipeline (1,250+ units) through concept design, zoning approvals, and feasibility studies",
               "Produced executive-level investor presentations and due diligence frameworks, strengthening capital partner confidence"
             ]}
-            image="/images/CnstVNSDAZ7l.jpeg"
+            image="/images/CnstVNSDAZ7l.webp"
           />
           
           <ExperienceCard
@@ -526,7 +530,7 @@ function ExperienceSection() {
               "Managed investor relations, reporting, and presentations to stakeholders, enhancing transparency and credibility",
               "Led cross-functional teams of consultants and junior analysts, mentoring staff and streamlining entitlement processes"
             ]}
-            image="/images/kbH4d5viRfHv.jpg"
+            image="/images/kbH4d5viRfHv.webp"
           />
           
           <ExperienceCard
@@ -539,7 +543,7 @@ function ExperienceSection() {
               "Expanded a land portfolio from 15,000 → 30,000 hectares, driving value through zoning, entitlements, and land-use optimization",
               "Secured and managed high-profile global clients, including Microsoft, Beeline, and major financial institutions"
             ]}
-            image="/images/vKFroWk9a7wy.jpg"
+            image="/images/vKFroWk9a7wy.webp"
           />
         </div>
       </div>
@@ -572,6 +576,8 @@ function ExperienceCard({
           <img 
             src={image} 
             alt={company}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         </div>
@@ -760,7 +766,7 @@ function ContactSection() {
     <section id="contact" className="py-24 bg-charcoal text-white relative overflow-hidden">
       {/* Background pattern */}
       <div className="absolute inset-0 opacity-10">
-        <img src="/images/achievement-bg.png" alt="" className="w-full h-full object-cover" />
+        <img src="/images/achievement-bg.webp" alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
       </div>
       
       <div className="container relative z-10">
