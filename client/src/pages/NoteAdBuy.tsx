@@ -1,6 +1,8 @@
 import { SITE, mailto } from "@/lib/site";
 import { findVisibleNote, NOTE_AD_SLUG } from "@/content/field-notes";
 import NotFound from "@/pages/NotFound";
+import DraftRequest from "@/components/site/DraftRequest";
+import { NOTE_INVITE } from "@/lib/offers";
 
 export default function NoteAdBuy() {
   const note = findVisibleNote(NOTE_AD_SLUG);
@@ -33,6 +35,11 @@ export default function NoteAdBuy() {
             </a>
           </p>
         </div>
+        {note.linkTopic !== "none" && (
+          <div className="mt-12 max-w-[64ch]">
+            <DraftRequest offer={note.linkTopic} label={NOTE_INVITE[note.linkTopic]} />
+          </div>
+        )}
         <aside className="mt-12 max-w-[64ch] border-t border-ink pt-6">
           <p className="font-display text-[1.3rem]">What would you check first?</p>
           <p className="mt-2">

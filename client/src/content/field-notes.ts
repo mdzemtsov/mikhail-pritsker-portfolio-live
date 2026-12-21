@@ -16,6 +16,11 @@ export interface FieldNote {
   category: string;
   readingMinutes: number;
   status: NoteStatus;
+  /**
+   * Which invitation to show after the note. Set by hand when adding a weekly
+   * note: "advisory", "mentoring" or "none" (no invitation).
+   */
+  linkTopic: "advisory" | "mentoring" | "none";
   /** Visible article text. Paragraphs only. */
   body: string[];
 }
@@ -33,6 +38,7 @@ export const FIELD_NOTES: FieldNote[] = [
     category: "Asset management",
     readingMinutes: 2,
     status: "draft",
+    linkTopic: "advisory",
     body: [
       "Suppose a property manager calls on Monday. We’re ten apartments short of our month-end target. Can we put another $3,000 into Google?",
       "I have nothing against Google. I’d just like to meet the ten people first.",
@@ -53,6 +59,7 @@ export const FIELD_NOTES: FieldNote[] = [
     category: "Land",
     readingMinutes: 3,
     status: "draft",
+    linkTopic: "advisory",
     body: [],
   },
   {
@@ -65,6 +72,7 @@ export const FIELD_NOTES: FieldNote[] = [
     category: "Partnerships",
     readingMinutes: 3,
     status: "draft",
+    linkTopic: "mentoring",
     body: [],
   },
 ];

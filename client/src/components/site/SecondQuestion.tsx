@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { QUESTIONS, questionFromHash, moveInsNeeded, leadsNeeded, Q1_EXAMPLE } from "@/lib/questions";
 import { MoveInsDots } from "@/components/site/V2Figures";
+import DraftRequest from "@/components/site/DraftRequest";
+import { QUESTION_INVITE } from "@/lib/offers";
 
 /**
  * "The second question" card. Each option is a native <details name> element,
@@ -158,6 +160,16 @@ export default function SecondQuestion() {
                     {item.link.label} <span aria-hidden="true">→</span>
                   </a>
                 </p>
+              )}
+              {QUESTION_INVITE[item.id] && (
+                <div className="mt-6 border-t border-slate pt-4">
+                  <p className="mb-2 text-[0.92rem] text-cream/80">Have a decision like this one?</p>
+                  <DraftRequest
+                    offer={QUESTION_INVITE[item.id].offer}
+                    variant="dark"
+                    label={QUESTION_INVITE[item.id].label}
+                  />
+                </div>
               )}
             </div>
           </details>

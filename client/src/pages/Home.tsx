@@ -3,6 +3,8 @@ import { SITE, mailto } from "@/lib/site";
 import { findVisibleNote, NOTE_AD_SLUG, NOTE_PATH, visibleNotes } from "@/content/field-notes";
 import SecondQuestion, { startSecondQuestion } from "@/components/site/SecondQuestion";
 import { GuitarPickRink, MemoAnnotated, ParcelSplit, ReportingRow } from "@/components/site/V2Figures";
+import DraftRequest from "@/components/site/DraftRequest";
+import { OFFERS, NOTE_INVITE } from "@/lib/offers";
 
 const CHAPTERS = [
   {
@@ -38,13 +40,15 @@ function Section({
   id,
   children,
   className = "",
+  ...rest
 }: {
   id?: string;
   children: ReactNode;
   className?: string;
+  "aria-labelledby"?: string;
 }) {
   return (
-    <section id={id} className={`border-t border-ink py-12 md:py-16 ${className}`}>
+    <section id={id} className={`border-t border-ink py-12 md:py-16 ${className}`} {...rest}>
       <div className="container-site">{children}</div>
     </section>
   );
@@ -143,6 +147,11 @@ function Notes() {
                 Try the decision <span aria-hidden="true">→</span>
               </a>
             </p>
+            {note.linkTopic !== "none" && (
+              <div className="mt-6 max-w-[46rem]">
+                <DraftRequest offer={note.linkTopic} label={NOTE_INVITE[note.linkTopic]} />
+              </div>
+            )}
             <p className="mt-6 text-[1rem] text-ink/85">
               What would you check first?{" "}
               <a href={mailto("What I would check first")} className="link-quiet">
@@ -184,6 +193,34 @@ function Notes() {
           </ul>
         </div>
       )}
+    </Section>
+  );
+}
+
+function DecisionBlock() {
+  return (
+    <Section id="decisions" aria-labelledby="decisions-title">
+      <p className="eyebrow">After the numbers</p>
+      <h2 id="decisions-title" className="mt-3 text-[1.9rem] leading-tight md:text-[2.4rem]">
+        What decision are you working through?
+      </h2>
+      <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
+        {OFFERS.map((o) => (
+          <article key={o.id} className="flex flex-col border border-ink bg-card p-6 md:p-7">
+            <p className="flex items-baseline gap-3">
+              <span aria-hidden="true" className="font-display text-[1.2rem] text-vermilion">
+                {o.no}
+              </span>
+              <span className="text-[0.95rem] font-bold">{o.title}</span>
+            </p>
+            <p className="mt-4 font-display text-[1.2rem] leading-snug md:text-[1.3rem]">{o.text}</p>
+            <p className="mt-4 text-[0.95rem] text-mutedtext">{o.example}</p>
+            <div className="mt-6">
+              <DraftRequest offer={o.id} />
+            </div>
+          </article>
+        ))}
+      </div>
     </Section>
   );
 }
@@ -264,6 +301,13 @@ function Contact() {
             </a>
           </li>
         </ul>
+        <p className="mt-10 border-t border-slate pt-5 text-[1rem] text-cream/85">
+          For acquisitions and capital partnerships, a separate path:{" "}
+          <a href={SITE.foxridge} target="_blank" rel="noopener noreferrer" className="font-semibold text-cream underline underline-offset-4">
+            FoxRidge Equity Partners<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          .
+        </p>
       </div>
     </Section>
   );
@@ -275,6 +319,7 @@ export default function Home() {
       <Opening />
       <Work />
       <Notes />
+      <DecisionBlock />
       <About />
       <Contact />
     </>
