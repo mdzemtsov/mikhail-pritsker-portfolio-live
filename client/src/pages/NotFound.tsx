@@ -1,49 +1,35 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle, Home } from "lucide-react";
-import { useLocation } from "wouter";
+import { visibleNotes, NOTE_PATH } from "@/content/field-notes";
+import { mailto } from "@/lib/site";
 
 export default function NotFound() {
-  const [, setLocation] = useLocation();
-
-  const handleGoHome = () => {
-    setLocation("/");
-  };
-
+  const notes = visibleNotes();
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
-      <Card className="w-full max-w-lg mx-4 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-        <CardContent className="pt-8 pb-8 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="relative">
-              <div className="absolute inset-0 bg-red-100 rounded-full animate-pulse" />
-              <AlertCircle className="relative h-16 w-16 text-red-500" />
-            </div>
-          </div>
-
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">404</h1>
-
-          <h2 className="text-xl font-semibold text-slate-700 mb-4">
-            Page Not Found
-          </h2>
-
-          <p className="text-slate-600 mb-8 leading-relaxed">
-            Sorry, the page you are looking for doesn't exist.
-            <br />
-            It may have been moved or deleted.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button
-              onClick={handleGoHome}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
-            >
-              <Home className="w-4 h-4 mr-2" />
-              Go Home
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+    <section className="container-site py-20 md:py-28">
+      <p className="eyebrow">Page not found</p>
+      <h1 className="mt-3 text-[2.2rem] md:text-[3rem]">This page doesn't exist.</h1>
+      <p className="mt-5 max-w-[58ch]">
+        The link may be old, or the page may have moved. These pages do exist:
+      </p>
+      <ul className="mt-6 space-y-2">
+        <li>
+          <a href="/" className="link-quiet">Home</a>
+        </li>
+        <li>
+          <a href="/#work" className="link-quiet">Selected work</a>
+        </li>
+        {notes[0] && (
+          <li>
+            <a href={NOTE_PATH(notes[0].slug)} className="link-quiet">Field Notes</a>
+          </li>
+        )}
+        <li>
+          <a href="/#contact" className="link-quiet">Contact</a>
+        </li>
+      </ul>
+      <p className="mt-10 text-mutedtext">
+        If you expected something here,{" "}
+        <a href={mailto("Broken link")} className="link-quiet">let me know</a>.
+      </p>
+    </section>
   );
 }

@@ -8,14 +8,14 @@ import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
 
 // The Manus runtime is only needed inside the Manus preview/editor. On Vercel it
 // would inline ~360 KB of runtime code into index.html, so it is skipped there.
+// Both plugins are editor-only; they are skipped on Vercel to keep the HTML small.
 const plugins = [
   react(),
   tailwindcss(),
-  jsxLocPlugin(),
-  ...(process.env.VERCEL ? [] : [vitePluginManusRuntime()]),
+  ...(process.env.VERCEL ? [] : [jsxLocPlugin(), vitePluginManusRuntime()]),
 ];
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins,
   resolve: {
     alias: {
@@ -27,7 +27,10 @@ export default defineConfig({
   envDir: path.resolve(import.meta.dirname),
   root: path.resolve(import.meta.dirname, "client"),
   build: {
-    outDir: path.resolve(import.meta.dirname, "dist/public"),
+    // Client build -> dist/public (served by Vercel). SSR build -> client/dist/server for prerendering.
+    outDir: isSsrBuild
+      ? path.resolve(import.meta.dirname, "client", "dist", "server")
+      : path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
   },
   server: {
@@ -48,4 +51,4 @@ export default defineConfig({
       deny: ["**/.*"],
     },
   },
-});
+}));
