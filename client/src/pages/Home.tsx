@@ -94,7 +94,7 @@ function VideoSlot() {
   return (
     <div className="rise order-4 mx-auto mt-2 w-full max-w-[25rem] rounded-2xl border border-rule bg-card/70 p-5 backdrop-blur lg:order-none lg:mt-7 lg:max-w-none lg:p-4" style={{ ["--d" as string]: "260ms" }}>
       <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-goldsoft">
-        {msg.video ? "A word from Mikhail" : "A note from Mikhail · video soon"}
+        {msg.video ? "A word from Mikhail" : "A note from Mikhail"}
       </p>
       {msg.video ? (
         <video
@@ -148,7 +148,7 @@ function Hero() {
 
       <div className="container-site grid gap-y-9 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1.08fr_0.92fr] lg:grid-rows-[auto_auto_1fr] lg:items-end lg:gap-x-14 lg:gap-y-5">
         <div className="order-1 lg:order-none lg:col-start-1 lg:row-start-1">
-          <p className="eyebrow rise">Mikhail Pritsker · Strategic counsel</p>
+          <p className="eyebrow rise">Mikhail Pritsker · Real estate investor &amp; operator</p>
           <h1 id="hero-title" className="rise mt-6 text-[2.9rem] leading-[0.98] tracking-[-0.03em] sm:text-[4.4rem] md:text-[5rem] lg:text-[4.6rem]" style={{ ["--d" as string]: "80ms" }}>
             From professional <br className="hidden sm:block" />
             to <span className="display-italic">principal.</span>
@@ -336,7 +336,7 @@ function Notes() {
       <div className="reveal">
         <p className="eyebrow">Notes · The second question column</p>
         <h2 id="notes-title" className="mt-6 text-[2.4rem] md:text-[3.4rem]">
-          Written down, <span className="display-italic">one decision at a time.</span>
+          Written down, <span className="display-italic">the way I’d explain it.</span>
         </h2>
       </div>
       <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
@@ -432,7 +432,7 @@ function WorkWithMe() {
         <div>
           <p className="eyebrow">Work with me</p>
           <h2 id="wwm-title" className="mt-6 max-w-[22ch] text-[2.6rem] md:text-[3.8rem]">
-            Two formats, <span className="display-italic">one decision at a time.</span>
+            One decision or <span className="display-italic">eight weeks together?</span>
           </h2>
         </div>
         <p className="max-w-[36ch] text-cream/65">
@@ -537,7 +537,7 @@ function About() {
         <div className="reveal" style={{ ["--d" as string]: "120ms" }}>
           <p className="eyebrow">About · Chicago Booth MBA · CCIM</p>
           <h2 id="about-title" className="mt-6 text-[2.6rem] md:text-[3.6rem]">
-            I’ve been on <span className="display-italic">every side of the table.</span>
+            A little more <span className="display-italic">about me.</span>
           </h2>
           <p className="mt-6 text-cream/80">
             I’ve spent more than two decades working in real estate, from land and development projects to operating
