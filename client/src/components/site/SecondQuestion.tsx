@@ -1,18 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { QUESTIONS, questionFromHash, moveInsNeeded, leadsNeeded, Q1_EXAMPLE } from "@/lib/questions";
-import { MoveInsDots } from "@/components/site/V2Figures";
-import DraftRequest from "@/components/site/DraftRequest";
-import { QUESTION_INVITE } from "@/lib/offers";
+import { SQ_SCENARIOS, sqFromHash } from "@/content/v3";
 
 /**
- * "The second question" card. Each option is a native <details name> element,
- * so every answer and the full reasoning read without JavaScript. JS adds:
- * question tabs, permanent #q-01/#q-02/#q-03 links, a polite live region,
- * focus for "Try a decision" and the "Next question" link.
+ * "The second question" card (V3). Each option is a native <details name>
+ * element, so every answer reads without JavaScript. JS adds scenario tabs,
+ * #sq-01… links, a polite live region and focus for "Try a decision".
+ * The "one agreement" box lives in component state only — nothing is saved or sent.
  */
 let startFn: (() => void) | null = null;
 
-/** Used by the "Try a decision" button: scroll to the card and focus the first option. */
 export function startSecondQuestion() {
   startFn?.();
 }
@@ -21,14 +17,14 @@ export default function SecondQuestion() {
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(false);
   const [announce, setAnnounce] = useState("");
-  const cardRef = useRef<HTMLDivElement>(null);
+  const [agreement, setAgreement] = useState("");
   const optionRefs = useRef<Record<string, HTMLElement | null>>({});
   const activeRef = useRef(0);
   activeRef.current = active;
 
   useEffect(() => {
     setReady(true);
-    const fromHash = () => setActive(questionFromHash(window.location.hash));
+    const fromHash = () => setActive(sqFromHash(window.location.hash));
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
@@ -52,31 +48,22 @@ export default function SecondQuestion() {
   const select = (i: number, moveFocus = false) => {
     setActive(i);
     setAnnounce("");
-    if (typeof window !== "undefined" && window.location.hash !== `#${QUESTIONS[i].id}`) {
-      history.replaceState(null, "", `#${QUESTIONS[i].id}`);
+    if (typeof window !== "undefined" && window.location.hash !== `#${SQ_SCENARIOS[i].id}`) {
+      history.replaceState(null, "", `#${SQ_SCENARIOS[i].id}`);
     }
     if (moveFocus) {
       window.setTimeout(() => optionRefs.current[`${i}-0`]?.querySelector("summary")?.focus(), 0);
     }
   };
 
-  const q = QUESTIONS[active];
-  const moveIns = moveInsNeeded(Q1_EXAMPLE.netTarget, Q1_EXAMPLE.moveOuts);
-  const leads = leadsNeeded(moveIns, Q1_EXAMPLE.rate);
-
   return (
-    <aside
-      ref={cardRef}
-      id="second-question"
-      aria-labelledby="second-question-title"
-      className="q-card p-6 sm:p-8 md:p-10"
-    >
+    <aside id="second-question" aria-labelledby="second-question-title" className="q-card rounded-3xl p-6 sm:p-8 md:p-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="eyebrow eyebrow-peach" id="second-question-title">
           The second question
         </p>
-        <div role="tablist" aria-label="Choose a question" className="flex gap-1.5">
-          {QUESTIONS.map((item, i) => (
+        <div role="tablist" aria-label="Choose a scenario" className="flex flex-wrap gap-1.5">
+          {SQ_SCENARIOS.map((item, i) => (
             <button
               key={item.id}
               type="button"
@@ -86,23 +73,24 @@ export default function SecondQuestion() {
               aria-controls={item.id}
               tabIndex={i === active ? 0 : -1}
               className="q-tab"
+              title={item.short}
               onClick={() => select(i)}
               onKeyDown={(e) => {
                 if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
                   e.preventDefault();
-                  const next = (i + (e.key === "ArrowRight" ? 1 : QUESTIONS.length - 1)) % QUESTIONS.length;
+                  const next = (i + (e.key === "ArrowRight" ? 1 : SQ_SCENARIOS.length - 1)) % SQ_SCENARIOS.length;
                   select(next);
-                  document.getElementById(`tab-${QUESTIONS[next].id}`)?.focus();
+                  document.getElementById(`tab-${SQ_SCENARIOS[next].id}`)?.focus();
                 }
               }}
             >
-              {item.no}
+              {item.no} <span className="ml-1.5 hidden sm:inline">{item.short}</span>
             </button>
           ))}
         </div>
       </div>
 
-      {QUESTIONS.map((item, i) => (
+      {SQ_SCENARIOS.map((item, i) => (
         <div
           key={item.id}
           role="tabpanel"
@@ -111,10 +99,10 @@ export default function SecondQuestion() {
           hidden={ready && i !== active}
           className={`border-t border-slate pt-6 ${i === 0 ? "mt-6" : "mt-10"}`}
         >
-          <h2 className="text-[1.55rem] leading-[1.15] md:text-[1.9rem]">
-            <span className="sr-only">Question {item.no}. </span>
+          <h3 className="text-[1.55rem] leading-[1.15] md:text-[1.9rem]">
+            <span className="sr-only">Scenario {item.no}. </span>
             {item.prompt}
-          </h2>
+          </h3>
 
           <ol className="mt-5">
             {item.options.map((opt, j) => (
@@ -143,50 +131,57 @@ export default function SecondQuestion() {
             ))}
           </ol>
 
+          <div className="mt-5 rounded-2xl border border-gold/40 bg-gold/[0.06] p-5">
+            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-goldsoft">The second question</p>
+            <p className="mt-2 font-display text-[1.35rem] italic leading-snug text-cream md:text-[1.5rem]">
+              {item.secondQuestion}
+            </p>
+          </div>
+
           <details className="q-reveal mt-1">
-            <summary>Show me the reasoning ↓</summary>
-            <div className="pb-5 text-[1rem] leading-relaxed text-cream/90">
-              {item.id === "q-01" && <MoveInsDots />}
-              <p>{item.reveal}</p>
-              {item.id === "q-01" && (
-                <p className="mt-3 text-[0.92rem] text-cream/75">
-                  The {leads} figure assumes no existing pipeline and comparable timing: {moveIns} move-ins at a{" "}
-                  {Math.round(Q1_EXAMPLE.rate * 100)}% lead-to-move-in rate.
-                </p>
-              )}
-              {item.link && (
-                <p className="mt-4">
-                  <a href={item.link.href} className="font-semibold text-peach underline underline-offset-4">
-                    {item.link.label} <span aria-hidden="true">→</span>
-                  </a>
-                </p>
-              )}
-              {QUESTION_INVITE[item.id] && (
-                <div className="mt-6 border-t border-slate pt-4">
-                  <p className="mb-2 text-[0.92rem] text-cream/80">Have a decision like this one?</p>
-                  <DraftRequest
-                    offer={QUESTION_INVITE[item.id].offer}
-                    variant="dark"
-                    label={QUESTION_INVITE[item.id].label}
-                  />
-                </div>
-              )}
-            </div>
+            <summary>My take on it ↓</summary>
+            <p className="pb-5 text-[1rem] leading-relaxed text-cream/90">{item.reveal}</p>
           </details>
         </div>
       ))}
 
+      <div className="mt-6 border-t border-slate pt-6">
+        <label htmlFor="sq-agreement" className="text-[0.95rem] text-cream/85">
+          Before your next meeting, write down one agreement. For example, who decides when the two of you disagree.
+        </label>
+        <textarea
+          id="sq-agreement"
+          rows={2}
+          value={agreement}
+          onChange={(e) => setAgreement(e.target.value)}
+          placeholder="We agree that…"
+          className="mt-3 w-full rounded-xl border border-slate bg-transparent px-4 py-3 text-[1rem] text-cream placeholder:text-cream/40"
+        />
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[0.85rem] text-cream/60">
+          <span>This box lives on your screen only. Nothing is saved or sent.</span>
+          {agreement && (
+            <button
+              type="button"
+              onClick={() => setAgreement("")}
+              className="font-semibold text-goldsoft underline underline-offset-4"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+      </div>
+
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate pt-4 text-[0.92rem] text-cream/75">
-        <span>Illustrative scenario · Pick a question above.</span>
+        <span>Illustrative scenarios · Pick a scenario above.</span>
         <a
-          href={`#${QUESTIONS[(active + 1) % QUESTIONS.length].id}`}
-          className="font-semibold text-peach underline underline-offset-4"
+          href={`#${SQ_SCENARIOS[(active + 1) % SQ_SCENARIOS.length].id}`}
+          className="font-semibold text-goldsoft underline underline-offset-4"
           onClick={(e) => {
             e.preventDefault();
-            select((active + 1) % QUESTIONS.length, true);
+            select((active + 1) % SQ_SCENARIOS.length, true);
           }}
         >
-          Next question <span aria-hidden="true">→</span>
+          Next scenario <span aria-hidden="true">→</span>
         </a>
       </div>
 

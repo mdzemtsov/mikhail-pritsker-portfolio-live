@@ -9,9 +9,9 @@ describe("route metadata (prototype build)", () => {
     expect(normalizePath("")).toBe("/");
   });
 
-  it("home has the V2 title and Person data", () => {
+  it("home has the V3 title and Person data", () => {
     const m = getRouteMeta("/");
-    expect(m.title).toBe("Mikhail Pritsker | Strategic counsel for real estate decisions");
+    expect(m.title).toBe("Mikhail Pritsker | From Professional to Principal");
     expect(m.jsonLd.some((j) => j["@type"] === "Person")).toBe(true);
   });
 

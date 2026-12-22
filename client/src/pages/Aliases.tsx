@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 /** Old or short URLs kept working: a static redirect page that needs no JavaScript. */
 export function RedirectPage({ to }: { to: string }) {
   return (
@@ -19,7 +21,15 @@ export const ALIASES: Record<string, string> = {
   "/work/tempo": "/#chapter-tempo",
   "/work/foxridge": "/#chapter-foxridge",
   "/work/land": "/#chapter-land",
-  "/work": "/#work",
+  "/work": "/#story",
   "/notes/what-is-the-lease-worth": "/notes/how-many-apartments-does-a-3000-ad-buy",
-  "/second-question": "/#q-01",
+  "/second-question": "/#sq-01",
 };
+
+/** Old URLs from the retired booking flow: send visitors straight to the new section. */
+export function AutoRedirect({ to }: { to: string }) {
+  useEffect(() => {
+    window.location.replace(to);
+  }, [to]);
+  return <RedirectPage to={to} />;
+}

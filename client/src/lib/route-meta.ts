@@ -42,9 +42,11 @@ export const ALIAS_MAP: Record<string, string> = {
   "/work/tempo": "/#chapter-tempo",
   "/work/foxridge": "/#chapter-foxridge",
   "/work/land": "/#chapter-land",
-  "/work": "/#work",
+  "/work": "/#story",
   "/notes/what-is-the-lease-worth": NOTE_PATH(NOTE_AD_SLUG),
-  "/second-question": "/#q-01",
+  "/second-question": "/#sq-01",
+  "/sessions": "/#work-with-me",
+  "/sessions/thanks": "/",
 };
 
 function noteRoute(): RouteMeta | undefined {
@@ -86,21 +88,11 @@ export function getRouteMeta(path: string): RouteMeta {
   const all: RouteMeta[] = [
     {
       path: "/",
-      title: "Mikhail Pritsker | Strategic counsel for real estate decisions",
+      title: "Mikhail Pritsker | From Professional to Principal",
       description:
-        "Mikhail Pritsker — real estate investor and operator, Co-Founder & Managing Partner of FoxRidge Equity Partners, South Florida. Book a decision session, advisory month or mentoring program.",
+        "Mikhail Pritsker — Co-Founder & Managing Partner of FoxRidge Equity Partners, Chicago Booth MBA, CCIM. Private strategy work with executives and founders: a bigger role, a partnership or a business of your own.",
       indexable: true,
       ogImage: "/og/home.jpg",
-      ogType: "website",
-      jsonLd: [],
-    },
-    {
-      path: "/sessions",
-      title: "Book a session | Mikhail Pritsker",
-      description:
-        "Decision Session, Advisory Month or Mentoring Program with Mikhail Pritsker. Pick a topic and a time, pay by card or request an invoice.",
-      indexable: true,
-      ogImage: "/og/sessions.jpg",
       ogType: "website",
       jsonLd: [],
     },
@@ -138,7 +130,7 @@ export function getRouteMeta(path: string): RouteMeta {
 
 /** Paths prerendered to static HTML at build time. */
 export function prerenderPaths(): string[] {
-  const paths = ["/", "/sessions", "/sessions/thanks", ...Object.keys(ALIAS_MAP)];
+  const paths = ["/", ...Object.keys(ALIAS_MAP)];
   for (const n of visibleNotes()) {
     if (n.status === "approved" || n.slug === NOTE_AD_SLUG) paths.push(NOTE_PATH(n.slug));
   }

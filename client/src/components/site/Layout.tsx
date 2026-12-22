@@ -5,10 +5,10 @@ import { getRouteMeta } from "@/lib/route-meta";
 import { toggleTheme, useTheme } from "@/lib/theme";
 
 const NAV = [
-  { label: "Sessions", href: "/sessions" },
-  { label: "Topics", href: "/#topics" },
-  { label: "Work", href: "/#work" },
+  { label: "Story", href: "/#story" },
+  { label: "The second question", href: "/#second-question" },
   { label: "Notes", href: "/#notes" },
+  { label: "Work with me", href: "/#work-with-me" },
   { label: "About", href: "/#about" },
 ] as const;
 
@@ -109,8 +109,8 @@ function Header({ hasNotes }: { isHome: boolean; hasNotes: boolean }) {
               </li>
             ))}
             <li>
-              <a href="/sessions#book" className="btn btn-primary btn-small">
-                Book a session
+              <a href="/#work-with-me" className="btn btn-primary btn-small">
+                Work with me
               </a>
             </li>
             <li>
@@ -158,8 +158,8 @@ function Header({ hasNotes }: { isHome: boolean; hasNotes: boolean }) {
                 </li>
               ))}
             </ul>
-            <a href="/sessions#book" onClick={() => setOpen(false)} className="btn btn-primary mt-6 w-full">
-              Book a session
+            <a href="/#work-with-me" onClick={() => setOpen(false)} className="btn btn-primary mt-6 w-full">
+              Work with me
             </a>
           </nav>
         </div>
@@ -176,11 +176,11 @@ function Footer() {
           <div>
             <Mark />
             <p className="mt-5 max-w-[34ch] text-[1rem] text-mutedtext">
-              Real estate investment &amp; asset management · South Florida. Strategic counsel for owners, teams
-              and the people stepping up into the job.
+              Real estate investment &amp; asset management executive · Co-Founder &amp; Managing Partner of FoxRidge
+              Equity Partners · South Florida. From professional to principal.
             </p>
-            <a href="/sessions#book" className="btn btn-primary btn-small mt-7">
-              Book a session
+            <a href="/#work-with-me" className="btn btn-primary btn-small mt-7">
+              Work with me
             </a>
           </div>
           <nav aria-label="Footer">
@@ -221,6 +221,16 @@ function Footer() {
                   className="text-cream/80 transition-colors hover:text-goldsoft"
                 >
                   FoxRidge Equity Partners<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.consulting-point.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cream/80 transition-colors hover:text-goldsoft"
+                >
+                  Consulting Point<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             </ul>

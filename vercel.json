@@ -1,6 +1,16 @@
 {
   "redirects": [
     {
+      "source": "/sessions",
+      "destination": "/#work-with-me",
+      "permanent": true
+    },
+    {
+      "source": "/sessions/thanks",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/work/tempo",
       "destination": "/#chapter-tempo",
       "permanent": true
@@ -16,18 +26,18 @@
       "permanent": true
     },
     {
-      "source": "/work",
-      "destination": "/#work",
-      "permanent": true
-    },
-    {
       "source": "/notes/what-is-the-lease-worth",
       "destination": "/notes/how-many-apartments-does-a-3000-ad-buy",
       "permanent": true
     },
     {
+      "source": "/work",
+      "destination": "/#story",
+      "permanent": true
+    },
+    {
       "source": "/second-question",
-      "destination": "/#q-01",
+      "destination": "/#sq-01",
       "permanent": true
     }
   ],

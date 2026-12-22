@@ -6,9 +6,9 @@ export const SITE = {
   email: "mdpritsker@gmail.com",
   linkedin: "https://www.linkedin.com/in/mikhailpritsker",
   foxridge: "https://www.foxridgeequity.com/",
-  title: "Mikhail Pritsker | Real Estate Investment & Asset Management",
+  title: "Mikhail Pritsker | From Professional to Principal",
   description:
-    "Mikhail Pritsker is a real estate investment and asset management executive and Co-Founder and Managing Partner of FoxRidge Equity Partners, focused on U.S. multifamily investments.",
+    "Mikhail Pritsker is a real estate investment and asset management executive and Co-Founder and Managing Partner of FoxRidge Equity Partners. He works privately with executives and founders on their next career, partnership or business decision.",
   role: "Co-Founder and Managing Partner, FoxRidge Equity Partners",
   facts: ["South Florida", "Chicago Booth MBA", "CCIM"],
   // Kept as a constant so server-rendered and hydrated markup never differ.

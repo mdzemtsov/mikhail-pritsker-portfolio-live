@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
-import { SITE } from "@/lib/site";
-import { findVisibleNote, NOTE_AD_SLUG, NOTE_PATH, visibleNotes } from "@/content/field-notes";
+import { SITE, isPublicBuild } from "@/lib/site";
+import { findVisibleNote, NOTE_AD_SLUG, NOTE_PATH } from "@/content/field-notes";
 import SecondQuestion, { startSecondQuestion } from "@/components/site/SecondQuestion";
+import MoveDraft from "@/components/site/MoveDraft";
 import { GuitarPickRink, MemoAnnotated, ParcelSplit, ReportingRow } from "@/components/site/V2Figures";
-import { SESSIONS, TOPICS } from "@shared/sessions";
+import { EXTERNAL, FUTURE_FORMATS, PRODUCTS, SQ_THEMES, STORY, VIDEO_CLIPS, VIDEO_MESSAGE } from "@/content/v3";
+import { CLIPS, MESSAGE_SCRIPT } from "@/content/video-scripts";
 import { themeImage, themeSrcSet, useTheme } from "@/lib/theme";
 
 const STATS = [
@@ -13,35 +15,16 @@ const STATS = [
   { value: "CCIM", label: "Certified Commercial Investment Member" },
 ];
 
-const CHAPTERS = [
-  {
-    id: "chapter-foxridge",
-    org: "FoxRidge Equity Partners",
-    title: "Building the business behind the deal",
-    text:
-      "At FoxRidge, my partners and I had to decide what would make us pass on a deal before we fell in love with one. I helped build our underwriting process, broker relationships and approach to equity partnerships. We focus on multifamily investments in Texas and South Florida. One of the first things I want to establish with a partner is how we’ll make decisions when the plan changes.",
-    graphic: <MemoAnnotated />,
-    link: { href: SITE.foxridge, label: "Visit FoxRidge Equity Partners", external: true },
-  },
-  {
-    id: "chapter-tempo",
-    org: "Tempo",
-    title: "Getting ten managers to speak the same language",
-    text:
-      "At Tempo, I oversaw a $250M+ multifamily and mixed-use portfolio across 11 states. With about 50 properties, 5,000+ units and more than ten property management firms, the definition of a number mattered. I established common reporting standards with our GP partners and worked with managers on occupancy, expenses and stabilization. The point of the review was to leave with a decision, a name and a date.",
-    graphic: <ReportingRow />,
-    link: { href: "#q-01", label: "Try the ad-budget question", external: false },
-  },
-  {
-    id: "chapter-land",
-    org: "City Asset Management",
-    title: "The land was already ours. Should we invest in it again?",
-    text:
-      "I worked on a land portfolio of more than 15,000 hectares and structured joint ventures with homebuilders. A sale and a partnership can look equally attractive on paper. They leave the owner with very different responsibilities. I wanted to know how much control we would keep, what additional capital we might need and how long we could afford to wait.",
-    graphic: <ParcelSplit />,
-    link: { href: "#q-02", label: "Try the landowner question", external: false },
-  },
-] as const;
+const TICKER = [
+  "From professional to principal",
+  "Partnerships",
+  "Capital & risk",
+  "Ownership & accountability",
+  "Systems & AI",
+  "Negotiation",
+  "Land & development",
+  "FoxRidge Equity Partners",
+];
 
 function Section({
   id,
@@ -75,39 +58,75 @@ function Stats({ className = "" }: { className?: string }) {
   );
 }
 
+/** Portrait + the video-message slot. With no recording yet, it shows a written note. */
 function Portrait() {
   return (
-    <figure
-      className="rise relative mx-auto w-[68%] max-w-[17.5rem] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mx-0 lg:w-full lg:max-w-[25rem] lg:self-end"
-      style={{ ["--d" as string]: "160ms" }}
-    >
-      <div
-        aria-hidden="true"
-        className="absolute -inset-4 rounded-[2.6rem] bg-gold/20 blur-2xl md:-inset-6"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-2.5 rounded-[2.35rem] border border-gold/40 md:-inset-3"
-      />
-      <div className="relative overflow-hidden rounded-[2rem] border border-gold/50 bg-gradient-to-b from-night via-ink to-ink shadow-[0_40px_80px_-40px_var(--card-shadow)]">
-        <div className="relative aspect-[4/5]">
-          <img
-            src="/images/mikhail-pritsker-portrait-cut-760.webp"
-            srcSet="/images/mikhail-pritsker-portrait-cut-600.webp 600w, /images/mikhail-pritsker-portrait-cut-760.webp 760w, /images/mikhail-pritsker-portrait-cut.webp 1520w"
-            sizes="(min-width: 1024px) 25rem, 68vw"
-            width={760}
-            height={950}
-            alt="Mikhail Pritsker, founder and managing partner, in a navy suit."
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 h-full w-full origin-top scale-[1.1] object-cover object-top"
-          />
+    <div className="contents lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:block lg:w-full lg:max-w-[21rem] lg:self-end">
+      <figure className="rise relative order-2 mx-auto w-[54%] max-w-[12.5rem] lg:order-none lg:mx-0 lg:w-full lg:max-w-none" style={{ ["--d" as string]: "160ms" }}>
+        <div aria-hidden="true" className="absolute -inset-4 rounded-[2.6rem] bg-gold/20 blur-2xl md:-inset-6" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-2.5 rounded-[2.35rem] border border-gold/40 md:-inset-3"
+        />
+        <div className="relative overflow-hidden rounded-[2rem] border border-gold/50 bg-gradient-to-b from-night via-ink to-ink shadow-[0_40px_80px_-40px_var(--card-shadow)]">
+          <div className="relative aspect-[4/5]">
+            <img
+              src="/images/mikhail-pritsker-portrait-cut-760.webp"
+              srcSet="/images/mikhail-pritsker-portrait-cut-600.webp 600w, /images/mikhail-pritsker-portrait-cut-760.webp 760w, /images/mikhail-pritsker-portrait-cut.webp 1520w"
+              sizes="(min-width: 1024px) 25rem, 68vw"
+              width={760}
+              height={950}
+              alt="Mikhail Pritsker, Co-Founder and Managing Partner of FoxRidge Equity Partners, in a navy suit."
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 h-full w-full origin-top scale-[1.1] object-cover object-top"
+            />
+          </div>
         </div>
-      </div>
-      <figcaption className="mt-4 text-center text-[0.78rem] font-semibold uppercase tracking-[0.18em] text-cream/60 lg:text-right">
-        Mikhail Pritsker · Founder & Managing Partner
-      </figcaption>
-    </figure>
+      </figure>
+      <VideoSlot />
+    </div>
+  );
+}
+
+function VideoSlot() {
+  const msg = VIDEO_MESSAGE;
+  return (
+    <div className="rise order-4 mx-auto mt-2 w-full max-w-[25rem] rounded-2xl border border-rule bg-card/70 p-5 backdrop-blur lg:order-none lg:mt-7 lg:max-w-none lg:p-4" style={{ ["--d" as string]: "260ms" }}>
+      <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-goldsoft">
+        {msg.video ? "A word from Mikhail" : "A note from Mikhail · video soon"}
+      </p>
+      {msg.video ? (
+        <video
+          className="mt-4 aspect-video w-full rounded-xl bg-ink"
+          src={msg.video}
+          poster={msg.poster ?? undefined}
+          controls
+          playsInline
+          preload="metadata"
+        />
+      ) : (
+        <p className="mt-3 font-display text-[1.2rem] italic leading-snug text-cream md:text-[1.3rem] lg:text-[1.08rem]">
+          “{msg.note}”
+        </p>
+      )}
+      {!isPublicBuild() && (
+        <details className="mt-4 border-t border-rule pt-3 text-[0.85rem] text-mutedtext">
+          <summary className="cursor-pointer font-semibold uppercase tracking-[0.14em] text-goldsoft">
+            Video script · private draft
+          </summary>
+          <ol className="mt-3 space-y-2">
+            {MESSAGE_SCRIPT.map((s) => (
+              <li key={s.line.slice(0, 20)}>{s.line}</li>
+            ))}
+          </ol>
+          <p className="mt-3">Length ≈ 75 seconds. Full text in the deliverables folder.</p>
+        </details>
+      )}
+      <p className="mt-4 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-cream/55">
+        Mikhail Pritsker · Co-Founder & Managing Partner
+      </p>
+    </div>
   );
 }
 
@@ -128,45 +147,47 @@ function Hero() {
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent to-ink" />
 
       <div className="container-site grid gap-y-9 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1.08fr_0.92fr] lg:grid-rows-[auto_auto_1fr] lg:items-end lg:gap-x-14 lg:gap-y-5">
-        <div className="lg:col-start-1 lg:row-start-1">
-          <p className="eyebrow rise">Strategic counsel · South Florida</p>
-          <h1 id="hero-title" className="rise mt-6 text-[3.1rem] leading-[0.98] tracking-[-0.03em] sm:text-[4.4rem] md:text-[5rem] lg:text-[5.1rem]" style={{ ["--d" as string]: "80ms" }}>
-            Your next big decision
-            <br className="hidden sm:block" /> deserves a <span className="display-italic">second mind.</span>
+        <div className="order-1 lg:order-none lg:col-start-1 lg:row-start-1">
+          <p className="eyebrow rise">Mikhail Pritsker · Strategic counsel</p>
+          <h1 id="hero-title" className="rise mt-6 text-[2.9rem] leading-[0.98] tracking-[-0.03em] sm:text-[4.4rem] md:text-[5rem] lg:text-[4.6rem]" style={{ ["--d" as string]: "80ms" }}>
+            From professional <br className="hidden sm:block" />
+            to <span className="display-italic">principal.</span>
           </h1>
         </div>
 
         <Portrait />
 
-        <div className="lg:col-start-1 lg:row-start-2">
-          <p className="rise max-w-[40rem] text-[1.1rem] text-cream/80 md:text-[1.15rem]" style={{ ["--d" as string]: "220ms" }}>
-            I’m Mikhail Pritsker. For two decades I’ve bought, built and run real estate — now I sit down with
-            owners, teams and the people stepping up into the job, and we work through the decision together.
+        <div className="order-3 flex flex-col lg:order-none lg:col-start-1 lg:row-start-2 lg:block">
+          <p className="rise order-1 font-display text-[1.35rem] italic leading-snug text-goldsoft md:text-[1.55rem]" style={{ ["--d" as string]: "180ms" }}>
+            Think like an owner. Make better decisions. Build something of your own.
           </p>
-          <div className="rise mt-7 flex flex-wrap items-center gap-4" style={{ ["--d" as string]: "280ms" }}>
-            <a href="/sessions#book" className="btn btn-primary text-[1.05rem]">
-              Book a session <span aria-hidden="true">→</span>
-            </a>
-            <a href="#topics" className="btn btn-outline">
-              Explore the topics
+          <p className="rise order-3 mt-4 max-w-[40rem] text-[1.05rem] text-cream/80 md:text-[1.15rem] lg:order-none" style={{ ["--d" as string]: "220ms" }}>
+            You’ve built a career. Now you’re weighing a bigger role, a partnership or a business of your own. I work with
+            experienced professionals and founders on the decisions that come next.
+          </p>
+          <div className="rise order-2 mt-6 flex flex-wrap items-center gap-4 lg:order-none lg:mt-7" style={{ ["--d" as string]: "280ms" }}>
+            <button type="button" onClick={startSecondQuestion} className="btn btn-primary text-[1.05rem]">
+              Try a decision <span aria-hidden="true">→</span>
+            </button>
+            <a href="#work-with-me" className="btn btn-outline">
+              Work with me
             </a>
           </div>
         </div>
 
-        <Stats className="lg:col-start-1 lg:row-start-3 lg:self-end lg:pb-2" />
+        <Stats className="order-5 lg:order-none lg:col-start-1 lg:row-start-3 lg:self-end lg:pb-2" />
       </div>
     </section>
   );
 }
 
 function Ticker() {
-  const items = [...TOPICS.map((t) => t.title), "FoxRidge Equity Partners", "Decisions that hold up"];
   return (
     <div className="relative overflow-hidden border-y border-rule bg-deep py-5" aria-hidden="true">
       <div className="marquee">
         {[0, 1].map((k) => (
           <div key={k} className="flex gap-14">
-            {items.map((t) => (
+            {TICKER.map((t) => (
               <span key={t + k} className="flex items-center gap-14 whitespace-nowrap font-display text-[1.5rem] italic text-cream/80">
                 {t}
                 <span className="h-1.5 w-1.5 rounded-full bg-gold" />
@@ -179,166 +200,108 @@ function Ticker() {
   );
 }
 
-function Value() {
-  const rows = [
-    {
-      no: "I",
-      title: "I’ve sat in your chair.",
-      text: "Founder, operator and investor. I’ve built underwriting, managed portfolios across eleven states and negotiated with partners when the plan changed. I know which questions hurt.",
-    },
-    {
-      no: "II",
-      title: "We leave with a decision.",
-      text: "No seminars and no slides. We take one real question, test the assumptions, weigh the trade-offs and write down what happens next, with names and dates.",
-    },
-    {
-      no: "III",
-      title: "Nothing confidential is needed.",
-      text: "Bring the shape of the problem, not your documents. Anything you do share is treated as confidential — a simple written agreement covers every session.",
-    },
-  ];
-  return (
-    <Section aria-labelledby="value-title">
-      <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
-        <div className="reveal">
-          <p className="eyebrow">Why people call me</p>
-          <h2 id="value-title" className="mt-6 text-[2.6rem] md:text-[3.8rem]">
-            A working session, <span className="display-italic">not a lecture.</span>
-          </h2>
-          <p className="mt-6 max-w-[38ch] text-cream/70">
-            Every format starts with the same question: what are you trying to decide, and what makes it hard?
-          </p>
-        </div>
-        <ol className="space-y-10">
-          {rows.map((r, i) => (
-            <li key={r.no} className="reveal grid grid-cols-[3rem_1fr] gap-5 border-t border-rule pt-8" style={{ ["--d" as string]: `${i * 90}ms` }}>
-              <span className="font-display text-[2.4rem] italic leading-none gold-text">{r.no}</span>
-              <div>
-                <h3 className="text-[1.7rem] md:text-[2rem]">{r.title}</h3>
-                <p className="mt-3 max-w-[58ch] text-cream/70">{r.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </Section>
-  );
-}
-
-function Topics() {
+function StoryFigure({ kind }: { kind: (typeof STORY)[number]["figure"] }) {
   const theme = useTheme();
+  if (kind === "parcel") return <ParcelSplit />;
+  if (kind === "reporting") return <ReportingRow />;
+  if (kind === "memo") return <MemoAnnotated />;
   return (
-    <Section id="topics" className="bg-night" aria-labelledby="topics-title">
-      <div className="reveal flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <p className="eyebrow">What we work on</p>
-          <h2 id="topics-title" className="mt-6 text-[2.6rem] md:text-[3.8rem]">
-            Six places where <span className="display-italic">good decisions compound.</span>
-          </h2>
-        </div>
-        <a href="/sessions#book" className="link-quiet font-semibold">
-          Bring your own question <span aria-hidden="true">→</span>
-        </a>
-      </div>
-      <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {TOPICS.map((t, i) => (
-          <a
-            key={t.id}
-            href={`/sessions?topic=${t.id}#book`}
-            className="card-lift group relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-3xl border border-rule p-7"
-            style={{ ["--d" as string]: `${(i % 3) * 90}ms` }}
-          >
-            <img
-              src={themeImage(theme, t.imageLight, t.image).replace(".webp", "-900.webp")}
-              srcSet={`${themeImage(theme, t.imageLight, t.image).replace(".webp", "-900.webp")} 900w, ${themeImage(theme, t.imageLight, t.image)} 1824w`}
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 -z-20 h-full w-full object-cover"
-            />
-            <div aria-hidden="true" className="topic-shade absolute inset-0 -z-10" />
-            <span className="font-display text-[0.95rem] italic text-goldsoft">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="mt-2 text-[1.9rem] leading-tight">{t.title}</h3>
-            <p className="mt-3 max-w-[36ch] text-[0.98rem] leading-relaxed text-cream/75">{t.text}</p>
-            <span className="mt-6 inline-flex items-center gap-2 text-[0.9rem] font-semibold text-goldsoft">
-              Book this topic
-              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </span>
-          </a>
-        ))}
-      </div>
-    </Section>
+    <figure className="relative overflow-hidden rounded-2xl">
+      <img
+        src={themeImage(theme, "/images/sales/room-day.webp", "/images/sales/room-dusk.webp")}
+        srcSet={themeSrcSet(theme, "/images/sales/room-day.webp", "/images/sales/room-dusk.webp")}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="aspect-[4/3] w-full object-cover"
+      />
+      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent p-5 text-[0.85rem] font-semibold uppercase tracking-[0.16em] text-cream/85">
+        Early planning · development
+      </figcaption>
+    </figure>
   );
 }
 
-function Sessions() {
+function Story() {
   return (
-    <Section id="sessions" aria-labelledby="sessions-title">
+    <Section id="story" aria-labelledby="story-title">
       <div className="reveal">
-        <p className="eyebrow">Work with me</p>
-        <h2 id="sessions-title" className="mt-6 max-w-[22ch] text-[2.6rem] md:text-[3.8rem]">
-          Three ways to <span className="display-italic">work together.</span>
+        <p className="eyebrow">My story</p>
+        <h2 id="story-title" className="mt-6 text-[2.6rem] md:text-[3.8rem]">
+          Things I’ve built, and <span className="display-italic">one lesson from each.</span>
         </h2>
+        <p className="mt-6 max-w-[52ch] text-cream/70">
+          Not a résumé. Four chapters, in the order I lived them, and the one thing I’d want you to take from each.
+        </p>
       </div>
-      <div className="mt-14 grid gap-6 lg:grid-cols-3">
-        {SESSIONS.map((s, i) => (
+      <div className="mt-10">
+        {STORY.map((c, i) => (
           <article
-            key={s.id}
-            className={`reveal relative flex flex-col overflow-hidden rounded-3xl border p-8 ${
-              s.featured ? "border-gold/70 bg-gradient-to-b from-gold/10 to-transparent" : "border-rule bg-card/60"
-            }`}
-            style={{ ["--d" as string]: `${i * 90}ms` }}
+            key={c.id}
+            id={c.id}
+            className="grid items-center gap-10 border-t border-rule py-16 md:py-20 lg:grid-cols-2 lg:gap-16"
           >
-            <p className="font-display text-[0.95rem] italic text-goldsoft">{s.no}</p>
-            <h3 className="mt-2 text-[2rem]">{s.name}</h3>
-            <p className="mt-1 text-cream/60">{s.duration}</p>
-            <p className="mt-6 font-display text-[2.8rem] leading-none gold-text">{s.priceLabel}</p>
-            <p className="mt-5 text-[1rem] text-cream/75">{s.tagline}</p>
-            <ul className="mt-6 space-y-2.5 border-t border-rule pt-6 text-[0.95rem] text-cream/75">
-              {s.includes.slice(0, 3).map((inc) => (
-                <li key={inc} className="flex gap-3">
-                  <span aria-hidden="true" className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-gold" />
-                  {inc}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-auto pt-8">
-              <a href={`/sessions?session=${s.id}#book`} className={`btn w-full ${s.featured ? "btn-primary" : "btn-outline"}`}>
-                Book {s.name}
-              </a>
+            <div className={`reveal ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+              <p className="text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-goldsoft">
+                {c.when ? `${c.when} · ` : ""}
+                {c.org} · {c.role}
+              </p>
+              <h3 className="mt-3 text-[2rem] leading-tight md:text-[2.6rem]">{c.title}</h3>
+              <p className="mt-6 max-w-[60ch] text-[1.08rem] leading-relaxed text-cream/75">{c.text}</p>
+              {c.stats && (
+                <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+                  {c.stats.map((s) => (
+                    <div key={s.label} className="border-l border-rule pl-4">
+                      <dd className="font-display text-[1.4rem] leading-none text-goldsoft">{s.value}</dd>
+                      <dt className="mt-1 text-[0.8rem] text-cream/60">{s.label}</dt>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              <p className="mt-7 border-l-2 border-gold/70 pl-5 font-display text-[1.3rem] italic leading-snug text-cream md:text-[1.45rem]">
+                <span className="mr-2 text-[0.72rem] font-sans font-semibold uppercase not-italic tracking-[0.18em] text-goldsoft">
+                  The lesson
+                </span>
+                <br />
+                {c.lesson}
+              </p>
+            </div>
+            <div className={`figure-panel reveal ${c.figure === "photo" ? "overflow-hidden p-0" : "p-5 md:p-8"}`} style={{ ["--d" as string]: "120ms" }}>
+              <StoryFigure kind={c.figure} />
             </div>
           </article>
         ))}
       </div>
-      <p className="mt-8 text-[0.95rem] text-cream/65">
-        Pay by card through Stripe, or request an invoice after your time is confirmed. Teams and retainers:{" "}
-        <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Team session")}`} className="link-quiet">
-          write to me
-        </a>
-        .
-      </p>
     </Section>
   );
 }
 
-function Think() {
+function Second() {
   return (
-    <Section id="think" className="bg-night" aria-labelledby="think-title">
-      <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-        <div className="reveal">
-          <p className="eyebrow">How I think</p>
-          <h2 id="think-title" className="mt-6 text-[2.6rem] md:text-[3.6rem]">
-            The obvious question <span className="display-italic">is rarely the useful one.</span>
+    <Section id="second-question-section" className="bg-deep" aria-labelledby="second-title">
+      <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div className="reveal lg:sticky lg:top-28">
+          <p className="eyebrow">The second question</p>
+          <h2 id="second-title" className="mt-6 text-[2.6rem] md:text-[3.6rem]">
+            Every easy question hides <span className="display-italic">a harder one.</span>
           </h2>
           <p className="mt-6 max-w-[42ch] text-cream/70">
-            Try one of three small decisions on this page. Each one is the kind of question that comes up in a real
-            session — and the second question behind it is the one that matters.
+            A minute-long exercise before we talk about formats. Pick an answer, read what I’d ask next, then look at
+            the question underneath it. The scenarios come from real estate — partnerships, capital, management and
+            land — where the same conversations keep coming up.
           </p>
           <button type="button" className="btn btn-outline mt-8" onClick={startSecondQuestion}>
             Try a decision
           </button>
+          <ul className="mt-10 flex flex-wrap gap-2" aria-label="Themes behind these examples">
+            {SQ_THEMES.map((t) => (
+              <li key={t} className="rounded-full border border-rule px-3 py-1 text-[0.8rem] text-cream/70">
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="reveal" style={{ ["--d" as string]: "120ms" }}>
           <SecondQuestion />
@@ -348,112 +311,201 @@ function Think() {
   );
 }
 
-function Work() {
+/** Old real-estate breakdowns, kept as authored column notes. */
+const COLUMN_NOTES: { no: string; title: string; text: string; href?: string; status: string }[] = [
+  {
+    no: "02",
+    title: "The land you already own has a price",
+    text: "A builder offers cash, another offers a share of the finished project. I’d take both meetings, put the cash offer on the same page as the JV model — and ask who writes the next check if approvals take another year.",
+    status: "Draft",
+  },
+  {
+    no: "03",
+    title: "The first disagreement I want to have with a partner",
+    text: "A partner agrees with every assumption in the model. Good sign? Maybe — I’d rather we disagree once before we sign. Give the model a bad year and see who can approve the extra capital, and what happens if one partner declines.",
+    status: "Draft",
+  },
+];
+
+function Notes() {
+  const note = findVisibleNote(NOTE_AD_SLUG);
+  if (!note) return null;
   return (
-    <Section id="work" aria-labelledby="work-title">
-      <span id="experience" aria-hidden="true" className="block h-0" />
+    <Section id="notes" aria-labelledby="notes-title">
+      <span id="field-notes" aria-hidden="true" className="block h-0" />
       <div className="reveal">
-        <p className="eyebrow">Where I’ve worked</p>
-        <h2 id="work-title" className="mt-6 text-[2.6rem] md:text-[3.8rem]">
-          Three chapters from <span className="display-italic">the inside of the business.</span>
+        <p className="eyebrow">Notes · The second question column</p>
+        <h2 id="notes-title" className="mt-6 text-[2.4rem] md:text-[3.4rem]">
+          Written down, <span className="display-italic">one decision at a time.</span>
         </h2>
       </div>
-      <div className="mt-10">
-        {CHAPTERS.map((c, i) => (
-          <article
-            key={c.id}
-            id={c.id}
-            className="grid items-center gap-10 border-t border-rule py-16 md:py-20 lg:grid-cols-2 lg:gap-16"
-          >
-            <div className={`reveal ${i % 2 === 1 ? "lg:order-2" : ""}`}>
-              <p className="text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-goldsoft">{c.org}</p>
-              <h3 className="mt-3 text-[2rem] leading-tight md:text-[2.8rem]">{c.title}</h3>
-              <p className="mt-6 max-w-[60ch] text-[1.08rem] leading-relaxed text-cream/75">{c.text}</p>
-              <a
-                href={c.link.href}
-                className="link-quiet mt-6 inline-block font-semibold"
-                {...(c.link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              >
-                {c.link.label}
-                {c.link.external && <span className="sr-only"> (opens in a new tab)</span>}{" "}
-                <span aria-hidden="true">{c.link.external ? "↗" : "→"}</span>
-              </a>
+      <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div className="reveal">
+          <article className="rounded-3xl border border-rule bg-card/60 p-7 md:p-9">
+            <p className="font-display text-[0.95rem] italic text-goldsoft">{note.series}</p>
+            <h3 className="mt-2 text-[1.9rem] leading-tight md:text-[2.2rem]">{note.title}</h3>
+            <p className="mt-3 text-[1.05rem] text-cream/70">{note.subtitle}</p>
+            <div className="note-body mt-6 max-w-[62ch] text-cream/85">
+              {note.body.slice(2, 6).map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
             </div>
-            <div className="figure-panel reveal p-5 md:p-8" style={{ ["--d" as string]: "120ms" }}>
-              {c.graphic}
+            <div className="mt-7 flex flex-wrap items-center gap-6">
+              <a href={NOTE_PATH(note.slug)} className="btn btn-outline btn-small">
+                Read the note
+              </a>
+              <span className="text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-cream/65">Illustrative example</span>
             </div>
           </article>
-        ))}
+        </div>
+        <div className="reveal" style={{ ["--d" as string]: "120ms" }}>
+          <p className="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-cream/65">Older notes in the column</p>
+        </div>
+        <ul className="reveal space-y-0 lg:-mt-4" style={{ ["--d" as string]: "160ms" }}>
+          {COLUMN_NOTES.map((n) => {
+            const inner = (
+              <>
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="font-display text-[0.95rem] italic text-goldsoft">{n.no}</span>
+                  <span
+                    className={`text-[0.7rem] font-semibold uppercase tracking-[0.18em] ${
+                      n.status === "Draft" ? "text-cream/65" : "text-goldsoft"
+                    }`}
+                  >
+                    {n.status}
+                  </span>
+                </div>
+                <h3 className="mt-2 text-[1.45rem] leading-tight">{n.title}</h3>
+                <p className="mt-3 text-[0.98rem] leading-relaxed text-cream/70">{n.text}</p>
+                {n.href && (
+                  <span className="mt-4 inline-block text-[0.9rem] font-semibold text-goldsoft">
+                    Read the note <span aria-hidden="true">→</span>
+                  </span>
+                )}
+              </>
+            );
+            return (
+              <li key={n.title} className="border-t border-rule py-8">
+                {n.href ? (
+                  <a href={n.href} className="group block">
+                    {inner}
+                  </a>
+                ) : (
+                  <div>{inner}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
+      {!isPublicBuild() && (
+        <div className="mt-14 border-t border-rule pt-6">
+          <p className="text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-cream/65">
+            Vertical clips · script drafts, no video yet
+          </p>
+          <ul className="mt-4 grid gap-6 md:grid-cols-3">
+            {CLIPS.map((c) => (
+              <li key={c.slug} className="rounded-2xl border border-rule bg-card/50 p-5">
+                <p className="font-display text-[1.15rem] italic text-cream">{c.title}</p>
+                <p className="mt-1 text-[0.8rem] text-cream/55">{c.length}</p>
+                <p className="mt-3 text-[0.9rem] text-cream/70">“{c.hook}”</p>
+                <p className="mt-3 text-[0.8rem] text-cream/65">
+                  Final question: {c.finalQuestion}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[0.8rem] text-cream/65">
+            {VIDEO_CLIPS.length} slots reserved in client/src/content/v3.ts — add a file in client/public/media/ to
+            publish each clip.
+          </p>
+        </div>
+      )}
     </Section>
   );
 }
 
-function Notes() {
-  const note = findVisibleNote(NOTE_AD_SLUG);
-  const drafts = visibleNotes().filter((n) => n.slug !== NOTE_AD_SLUG && n.status === "draft");
-  if (!note) return null;
+function WorkWithMe() {
   return (
-    <Section id="notes" className="bg-night" aria-labelledby="notes-title">
-      <span id="field-notes" aria-hidden="true" className="block h-0" />
-      <article className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-        <div className="reveal">
-          <p className="eyebrow">{note.series}</p>
-          <h2 id="notes-title" className="mt-6 text-[2.4rem] md:text-[3.4rem]">
-            {note.title}
+    <Section id="work-with-me" aria-labelledby="wwm-title">
+      <div className="reveal flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p className="eyebrow">Work with me</p>
+          <h2 id="wwm-title" className="mt-6 max-w-[22ch] text-[2.6rem] md:text-[3.8rem]">
+            Two formats, <span className="display-italic">one decision at a time.</span>
           </h2>
-          <p className="mt-5 max-w-[46ch] text-[1.15rem] text-cream/70">{note.subtitle}</p>
-          <div className="note-body mt-8 max-w-[62ch] text-cream/85">
-            {note.body.slice(0, 3).map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
-            ))}
-          </div>
-          <div className="mt-8 flex flex-wrap items-center gap-6">
-            <a href={NOTE_PATH(note.slug)} className="btn btn-outline btn-small">
-              Read the note
-            </a>
-            <span className="text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-cream/45">Illustrative example</span>
-          </div>
         </div>
-        <a
-          href={NOTE_PATH(note.slug)}
-          className="card-lift reveal group relative isolate block min-h-[30rem] overflow-hidden rounded-3xl border border-rule"
-          style={{ ["--d" as string]: "120ms" }}
-        >
-          <img
-            src="/images/editorial/note-detail-800.webp"
-            srcSet="/images/editorial/note-detail-800.webp 800w, /images/editorial/note-detail.webp 1600w"
-            sizes="(min-width: 1024px) 45vw, 100vw"
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 -z-20 h-full w-full object-cover"
-          />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/95 via-ink/30 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-7">
-            <p className="font-display text-[0.95rem] italic text-goldsoft">Field note</p>
-            <p className="mt-1 text-[1.35rem] font-semibold">A $3,000 ad budget, put to work.</p>
-            <p className="mt-4 text-[0.9rem] font-semibold text-goldsoft">
-              Read the note <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </p>
-          </div>
-        </a>
-      </article>
-      {drafts.length > 0 && (
-        <div className="mt-16 border-t border-rule pt-6">
-          <p className="text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-cream/45">
-            Private drafts · visible only in this prototype
-          </p>
-          <ul className="mt-3 space-y-1 text-[0.95rem] text-cream/60">
-            {drafts.map((d) => (
-              <li key={d.slug}>
-                {d.series} — “{d.title}”
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+        <p className="max-w-[36ch] text-cream/65">
+          Both start with one real decision of yours. Prices are on request — first we find out whether it’s the right fit.
+        </p>
+      </div>
+      <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        {PRODUCTS.map((p, i) => (
+          <article
+            key={p.id}
+            id={`format-${p.id}`}
+            className={`reveal relative flex flex-col overflow-hidden rounded-3xl border p-8 md:p-10 ${
+              p.featured ? "border-gold/70 bg-gradient-to-b from-gold/10 to-transparent" : "border-rule bg-card/60"
+            }`}
+            style={{ ["--d" as string]: `${i * 90}ms` }}
+          >
+            <p className="font-display text-[0.95rem] italic text-goldsoft">{p.no}</p>
+            <h3 className="mt-2 text-[2rem] md:text-[2.4rem]">{p.name}</h3>
+            <p className="mt-1 text-cream/60">{p.duration}</p>
+            <p className="mt-5 font-display text-[1.5rem] italic leading-snug text-cream">{p.line}</p>
+            <p className="mt-3 text-[0.95rem] text-cream/70">{p.forWhom}</p>
+
+            {p.weeks && (
+              <ol className="mt-8 grid gap-x-6 gap-y-2.5 border-t border-rule pt-6 sm:grid-cols-2">
+                {p.weeks.map((w) => (
+                  <li key={w.no} className="flex gap-3 text-[0.98rem] text-cream/80">
+                    <span className="font-display italic text-goldsoft">{w.no}</span>
+                    {w.title}
+                  </li>
+                ))}
+              </ol>
+            )}
+
+            {p.steps.length > 0 && (
+              <dl className="mt-8 space-y-4 border-t border-rule pt-6">
+                {p.steps.map(([k, v]) => (
+                  <div key={k} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-4">
+                    <dt className="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-goldsoft">{k}</dt>
+                    <dd className="text-[0.98rem] text-cream/80">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            {p.results && (
+              <div className="mt-6">
+                <p className="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-goldsoft">What you leave with</p>
+                <ul className="mt-3 space-y-2.5 text-[0.98rem] text-cream/80">
+                  {p.results.map((r) => (
+                    <li key={r} className="flex gap-3">
+                      <span aria-hidden="true" className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-gold" />
+                      {r}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <p className="mt-8 border-t border-rule pt-6 font-display text-[2rem] leading-none gold-text lg:mt-auto lg:pt-6">{p.price}</p>
+            <div className="mt-auto pt-6">
+              <MoveDraft product={p} />
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="mt-10 border-t border-rule pt-6">
+        <p className="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-cream/65">In the works</p>
+        <ul className="mt-3 space-y-1 text-[0.95rem] text-cream/75">
+          {FUTURE_FORMATS.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }
@@ -461,8 +513,7 @@ function Notes() {
 function About() {
   const theme = useTheme();
   return (
-    <Section id="about" aria-labelledby="about-title">
-      <span id="competencies" aria-hidden="true" className="block h-0" />
+    <Section id="about" className="bg-night" aria-labelledby="about-title">
       <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
         <div className="reveal relative">
           <div aria-hidden="true" className="only-dark absolute inset-x-6 bottom-0 top-10 rounded-[999px] bg-gradient-to-b from-gold/25 via-deep to-transparent blur-2xl" />
@@ -481,7 +532,7 @@ function About() {
             decoding="async"
             className="relative block h-auto w-full rounded-3xl"
           />
-          <p className="mt-4 text-[0.9rem] text-cream/50">Mikhail Pritsker · South Florida</p>
+          <p className="mt-4 text-[0.9rem] text-cream/65">Mikhail Pritsker · South Florida</p>
         </div>
         <div className="reveal" style={{ ["--d" as string]: "120ms" }}>
           <p className="eyebrow">About · Chicago Booth MBA · CCIM</p>
@@ -495,14 +546,16 @@ function About() {
             business.
           </p>
           <p className="mt-5 text-cream/80">
-            These days I’m also interested in what software — especially AI — can take off an investment team’s desk.
-            If it saves an analyst three hours, I want to know which question they finally had time to ask.
+            What I do now is different from the deal work. With executives and founders, the question is rarely about a
+            property. It’s whether to take the bigger role, bring in a partner or build something of their own — and
+            what to do about it on Monday.
           </p>
           <dl className="mt-10 grid gap-x-8 gap-y-6 border-t border-rule pt-8 sm:grid-cols-2">
             {[
               ["Now", "Co-Founder & Managing Partner, FoxRidge Equity Partners"],
-              ["2011–2018", "Director, Asset Management, City Asset Management LLC"],
               ["2021–2023", "Director of Development, Wainbridge Capital"],
+              ["Tempo", "Oversaw a $250M+ multifamily and mixed-use portfolio across 11 states"],
+              ["2011–2018", "Director, Asset Management, City Asset Management LLC"],
               ["2006–2009", "Director of Business Development, Cushman & Wakefield, Chicago"],
             ].map(([k, v]) => (
               <div key={k}>
@@ -518,9 +571,8 @@ function About() {
             <div>
               <h3 className="text-[1.5rem]">Away from the spreadsheet</h3>
               <p className="mt-2 text-[0.98rem] text-cream/70">
-                I play guitar, write songs for my kids and spend a fair amount of time at hockey rinks. Writing for
-                children is a useful exercise in taking feedback. If they don’t like the chorus, you find out
-                immediately.
+                I play guitar, write songs and spend a fair amount of time at hockey rinks. Writing songs is a useful
+                exercise in taking feedback. If people don’t like the chorus, you find out immediately.
               </p>
             </div>
           </aside>
@@ -547,28 +599,35 @@ function Cta() {
       <div aria-hidden="true" className="shade-photo absolute inset-0 -z-10" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-transparent to-ink/60" />
       <div className="container-site text-center">
-        <p className="eyebrow reveal justify-center">Work with me</p>
+        <p className="eyebrow reveal justify-center">Contact</p>
         <h2 id="cta-title" className="reveal mx-auto mt-8 max-w-[20ch] text-[3rem] leading-[1.02] md:text-[5rem]">
           What are you <span className="display-italic">deciding</span> this week?
         </h2>
         <p className="reveal mx-auto mt-6 max-w-[44ch] text-[1.1rem] text-cream/75">
-          Bring it to the table. We’ll test the assumptions, weigh the trade-offs and leave with what to check next.
+          Tell me in a few lines what you’re weighing. We’ll start with whether it’s worth working on together.
         </p>
         <div className="reveal mt-10 flex flex-wrap justify-center gap-4">
-          <a href="/sessions#book" className="btn btn-primary text-[1.05rem]">
-            Book a session <span aria-hidden="true">→</span>
+          <a href={`mailto:${SITE.email}`} className="btn btn-primary text-[1.05rem]">
+            Email Mikhail <span aria-hidden="true">→</span>
           </a>
-          <a href={`mailto:${SITE.email}`} className="btn btn-outline">
-            Email Mikhail
+          <a href="#work-with-me" className="btn btn-outline">
+            See the two formats
           </a>
         </div>
-        <p className="reveal mx-auto mt-14 max-w-[52ch] text-[0.95rem] text-cream/55">
-          For acquisitions and capital partnerships with FoxRidge Equity Partners there is a separate path:{" "}
-          <a href={SITE.foxridge} target="_blank" rel="noopener noreferrer" className="link-quiet">
-            foxridgeequity.com<span className="sr-only"> (opens in a new tab)</span>
-          </a>
-          .
-        </p>
+        <ul className="reveal mx-auto mt-14 max-w-[58ch] space-y-2 text-[0.95rem] text-cream/60">
+          <li>
+            Need an independent review of a U.S. multifamily deal?{" "}
+            <a href={EXTERNAL.consultingPoint} target="_blank" rel="noopener noreferrer" className="link-quiet">
+              Visit Consulting Point<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            Interested in a real estate partnership?{" "}
+            <a href={EXTERNAL.foxridge} target="_blank" rel="noopener noreferrer" className="link-quiet">
+              Visit FoxRidge Equity Partners<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
   );
@@ -579,12 +638,10 @@ export default function Home() {
     <>
       <Hero />
       <Ticker />
-      <Value />
-      <Topics />
-      <Sessions />
-      <Think />
-      <Work />
+      <Story />
+      <Second />
       <Notes />
+      <WorkWithMe />
       <About />
       <Cta />
     </>
