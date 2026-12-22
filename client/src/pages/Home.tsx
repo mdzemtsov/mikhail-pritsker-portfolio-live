@@ -3,6 +3,7 @@ import { SITE, isPublicBuild } from "@/lib/site";
 import { findVisibleNote, NOTE_AD_SLUG, NOTE_PATH } from "@/content/field-notes";
 import SecondQuestion, { startSecondQuestion } from "@/components/site/SecondQuestion";
 import MoveDraft from "@/components/site/MoveDraft";
+import AiLab from "@/components/site/AiLab";
 import { GuitarPickRink, MemoAnnotated, ParcelSplit, ReportingRow } from "@/components/site/V2Figures";
 import { EXTERNAL, FUTURE_FORMATS, PRODUCTS, SQ_THEMES, STORY, VIDEO_CLIPS, VIDEO_MESSAGE } from "@/content/v3";
 import { CLIPS, MESSAGE_SCRIPT } from "@/content/video-scripts";
@@ -339,14 +340,17 @@ function Notes() {
           Written down, <span className="display-italic">the way I’d explain it.</span>
         </h2>
       </div>
-      <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <a href="#ai-lab" className="link-quiet mt-6 inline-block text-[0.95rem] font-semibold">
+        Try the AI Lab <span aria-hidden="true">↓</span>
+      </a>
+      <div className={`mt-12 grid gap-10 lg:gap-16 ${isPublicBuild() ? "" : "lg:grid-cols-[1.1fr_0.9fr]"}`}>
         <div className="reveal">
           <article className="rounded-3xl border border-rule bg-card/60 p-7 md:p-9">
             <p className="font-display text-[0.95rem] italic text-goldsoft">{note.series}</p>
             <h3 className="mt-2 text-[1.9rem] leading-tight md:text-[2.2rem]">{note.title}</h3>
             <p className="mt-3 text-[1.05rem] text-cream/70">{note.subtitle}</p>
             <div className="note-body mt-6 max-w-[62ch] text-cream/85">
-              {note.body.slice(2, 6).map((p) => (
+              {note.body.slice(0, 4).map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
             </div>
@@ -358,9 +362,12 @@ function Notes() {
             </div>
           </article>
         </div>
+        {!isPublicBuild() && (
         <div className="reveal" style={{ ["--d" as string]: "120ms" }}>
-          <p className="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-cream/65">Older notes in the column</p>
+          <p className="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-cream/65">Older notes in the column · drafts, hidden in the public build</p>
         </div>
+        )}
+        {!isPublicBuild() && (
         <ul className="reveal space-y-0 lg:-mt-4" style={{ ["--d" as string]: "160ms" }}>
           {COLUMN_NOTES.map((n) => {
             const inner = (
@@ -397,7 +404,9 @@ function Notes() {
             );
           })}
         </ul>
+        )}
       </div>
+      <AiLab />
       {!isPublicBuild() && (
         <div className="mt-14 border-t border-rule pt-6">
           <p className="text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-cream/65">
