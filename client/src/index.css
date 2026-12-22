@@ -395,6 +395,19 @@
       color-mix(in oklab, var(--c-ink) 32%, transparent) 100%
     );
   }
+  /* Phones: text runs full width, so shade top-to-bottom; the façade stays visible up top. */
+  @media (max-width: 1023.98px) {
+    .shade-hero {
+      background: linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--c-ink) 88%, transparent) 0%,
+        color-mix(in oklab, var(--c-ink) 70%, transparent) 42%,
+        color-mix(in oklab, var(--c-ink) 90%, transparent) 60%,
+        color-mix(in oklab, var(--c-ink) 96%, transparent) 78%,
+        color-mix(in oklab, var(--c-ink) 96%, transparent) 100%
+      );
+    }
+  }
   .shade-photo {
     background: color-mix(in oklab, var(--c-ink) var(--shade-photo), transparent);
   }

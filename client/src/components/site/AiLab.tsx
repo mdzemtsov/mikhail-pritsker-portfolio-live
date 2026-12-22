@@ -1,8 +1,8 @@
 import { useState } from "react";
 
 /**
- * My AI Lab — teaching demo on synthetic numbers. No API, no real data,
- * no underwriting product. "Check the numbers" reveals the arithmetic locally.
+ * My AI Lab — illustrative example on synthetic numbers.
+ * "Check the numbers" reveals the arithmetic locally.
  */
 const EX = {
   units: 100,
@@ -16,7 +16,6 @@ const occupiedRent = EX.occupied * EX.rent; // 190,000
 const billed = occupiedRent - EX.concessions; // 180,000
 const collected = billed - EX.unpaid; // 174,000
 const fmt = (n: number) => "$" + n.toLocaleString("en-US");
-const pct = (n: number) => ((n / potential) * 100).toFixed(0) + "%";
 
 export default function AiLab() {
   const [open, setOpen] = useState(false);
@@ -30,12 +29,8 @@ export default function AiLab() {
             Would you <span className="display-italic">trust this AI summary?</span>
           </h3>
           <p className="mt-5 max-w-[40ch] text-cream/70">
-            A property manager pastes a rent roll and asks the assistant for the highlights. One click on “Check the
-            numbers” shows what the headline leaves out.
-          </p>
-          <p className="mt-6 text-[0.85rem] text-cream/60">
-            Teaching demo on synthetic numbers. No API calls, no real data — and nothing here is an underwriting
-            service for sale.
+            A property manager pastes the March operating report and asks the assistant for the highlights. One click
+            on “Check the numbers” shows what the headline leaves out.
           </p>
         </div>
 
@@ -65,7 +60,7 @@ export default function AiLab() {
             >
               {open ? "Hide the numbers" : "Check the numbers"} <span aria-hidden="true">{open ? "−" : "→"}</span>
             </button>
-            <span className="text-[0.85rem] text-cream/55">Synthetic example · March rent roll · 100 units</span>
+            <span className="text-[0.85rem] text-cream/55">Illustrative example · 100 apartments</span>
           </div>
 
           <div id="ai-lab-numbers" hidden={!open} className="mt-6 border-t border-rule pt-6">
@@ -80,7 +75,7 @@ export default function AiLab() {
                   ["Rent on occupied units · 95 × $2,000", fmt(occupiedRent)],
                   ["Concessions", "−" + fmt(EX.concessions)],
                   ["Billed", fmt(billed)],
-                  ["Unpaid after concessions", "−" + fmt(EX.unpaid)],
+                  ["Outstanding at month-end", "−" + fmt(EX.unpaid)],
                 ].map(([k, v]) => (
                   <tr key={k}>
                     <td className="py-2 pr-4 text-cream/75">{k}</td>
@@ -97,8 +92,8 @@ export default function AiLab() {
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               {[
                 ["95%", "occupied", `${EX.occupied} ÷ ${EX.units}`],
-                [Math.round((collected / occupiedRent) * 100) + "%", "of occupied rent collected", `${fmt(collected)} ÷ ${fmt(occupiedRent)}`],
-                [Math.round((collected / potential) * 100) + "%", "of potential rent collected", `${fmt(collected)} ÷ ${fmt(potential)}`],
+                ["96.7%", "of billed rent collected", `${fmt(collected)} ÷ ${fmt(billed)}`],
+                ["87%", "of potential rent collected", `${fmt(collected)} ÷ ${fmt(potential)}`],
               ].map(([big, label, calc]) => (
                 <div key={label} className="rounded-2xl border border-rule p-4">
                   <p className="font-display text-[1.5rem] leading-none text-goldsoft">{big}</p>
@@ -112,18 +107,18 @@ export default function AiLab() {
               <div>
                 <p className="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-goldsoft">Same month, three answers</p>
                 <p className="mt-3 text-[0.98rem] leading-relaxed text-cream/80">
-                  The headline changes with the denominator. 95 ÷ 100 is physical occupancy. $174,000 ÷ $190,000 is the
-                  share of occupied rent collected (about 92%). $174,000 ÷ $200,000 is what an owner would see: 13% of
-                  the rent roll never arrived, because five units sat empty, $10,000 went to concessions and $6,000 was
-                  never paid.
+                  The headline changes with the denominator. 95 ÷ 100 is physical occupancy. $174,000 ÷ $180,000 is the
+                  share of billed rent collected, about 96.7%. $174,000 ÷ $200,000 is what an owner would see: 13% of
+                  potential rent did not arrive — five units sat empty, $10,000 went to concessions and $6,000 was
+                  still outstanding at month-end.
                 </p>
               </div>
               <div>
                 <p className="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-goldsoft">What I’d ask the manager</p>
                 <ul className="mt-3 space-y-2 text-[0.98rem] text-cream/80">
-                  <li>Are those five vacant units leased, on notice or simply empty?</li>
+                  <li>Of the five empty units, how many are ready to show?</li>
                   <li>Are the concessions one-time move-in deals or recurring on the lease?</li>
-                  <li>Is the $6,000 one tenant or twenty — and how old is it?</li>
+                  <li>Who owes the $6,000 outstanding at month-end — one tenant or twenty, and how old is it?</li>
                   <li>What did the same report show last month?</li>
                 </ul>
               </div>
